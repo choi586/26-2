@@ -292,12 +292,36 @@
     .example-lines dd.phrased, .quotation p.phrased, .pair p.phrased, .lesson-table td.phrased { text-wrap: balance; }
     .heading-options { margin: 0; padding-inline-start: 1.2em; }
     .heading-options li + li { margin-top: 5px; }
+    .diagram-split:has(#V02, #V03) { grid-template-columns: 1fr 60%; }
+    .diagram-map:has(#V04) { grid-template-columns: 1fr 62%; }
+    #V06 { width: 90%; }
+    #V07 { width: 85%; margin: 0 auto; }
+    .kicker { margin-bottom: 14px; color: #9a3f4d; font-size: 24px; font-weight: 700; }
+    .application strong { color: #9a3f4d; }
+    .application.later { border-left-color: var(--ash); }
+    .application.later strong { color: var(--muted); }
+    .map { margin-top: 24px; }
+    .map > div { display: grid; grid-template-columns: 35% 1fr 25%; gap: 22px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 28px; line-height: 1.4; }
+    .map > .map-head { padding: 0 0 10px; border-bottom: 2px solid var(--line); color: var(--muted); font-size: 23px; font-weight: 600; }
+    .map .q { display: flex; align-items: baseline; gap: 16px; font-weight: 700; }
+    .map .q b { flex: none; color: #9a3f4d; font-size: 32px; font-weight: 800; }
+    .map .t span { display: inline-block; white-space: nowrap; }
+    .map .t i { color: var(--ash); font-style: normal; }
+    .map .w { padding: 8px 14px; background: var(--panel); border-left: 3px solid #9a3f4d; font-size: 26px; font-weight: 650; }
+    .map .later .w { border-left-color: var(--ash); color: var(--muted); font-weight: 500; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; margin-top: 30px; }
+    .steps > div { position: relative; padding: 20px 20px 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+    .steps > div + div::before { content: "→"; position: absolute; left: -29px; top: 50%; transform: translateY(-50%); color: var(--ash); font-size: 24px; }
+    .steps b { display: block; color: #9a3f4d; font-size: 40px; line-height: 1; font-weight: 800; }
+    .steps h3 { margin-top: 12px; font-size: 29px; white-space: nowrap; }
+    .steps .tech { margin-top: 6px; color: var(--muted); font-size: 21px; font-weight: 600; white-space: nowrap; }
+    .steps .write { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 25px; line-height: 1.45; white-space: nowrap; }
   </style>
 </head>
 <body>
   <!-- 講義原本 Notion 428fa81fdf6181d8bb96f354992ddace。V01〜V09は原稿のインラインSVG。 -->
   <main class="deck" aria-live="polite">
-    <section class="slide active cover" aria-label="1 / 33">
+    <section class="slide active cover" aria-label="1 / 28">
       <div class="slide-inner center">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>聖公会大学 ｜ 2026年度 後期 ｜ 14週目</span></div>
@@ -309,7 +333,7 @@
       </div>
     </section>
 
-    <section class="slide" aria-label="2 / 33">
+    <section class="slide" aria-label="2 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>1限 ｜ 導入</span></div>
@@ -322,7 +346,7 @@
       </div>
     </section>
 
-    <section class="slide tabular" aria-label="3 / 33">
+    <section class="slide tabular" aria-label="3 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>1限 ｜ ブリーフィングの目的</span></div>
@@ -345,7 +369,7 @@
       </div>
     </section>
 
-    <section class="slide" aria-label="4 / 33">
+    <section class="slide" aria-label="4 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>1限 ｜ チーム作業</span></div>
@@ -362,13 +386,34 @@
       </div>
     </section>
 
-    <section class="slide diagram" aria-label="5 / 33">
+    <section class="slide tabular" aria-label="5 / 28">
       <div class="slide-inner">
         <div class="topline">
-          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 01</span></div>
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ 九つの技術</span></div>
           <div class="page-no">05</div>
         </div>
         <div class="content">
+          <h2>聞き手の疑問に、順に答える</h2>
+          <div class="map">
+            <div class="map-head"><span>聞き手の疑問</span><span>使う技術</span><span>今日のワークシート</span></div>
+            <div><span class="q"><b>1</b>結局、何のサービス？</span><span class="t"><span>エレベーターピッチ</span><i>・</i><span>PREP法</span></span><span class="w">1　30秒の紹介</span></div>
+            <div><span class="q"><b>2</b>なぜ必要？</span><span class="t"><span>SCQAフレームワーク</span></span><span class="w">2　なぜ必要か</span></div>
+            <div><span class="q"><b>3</b>今あるものと何が違う？</span><span class="t"><span>ポジショニングと差別化</span></span><span class="w">3　何が違うか</span></div>
+            <div><span class="q"><b>4</b>使うと何が良くなる？</span><span class="t"><span>Before &amp; After</span><i>・</i><span>FAB</span></span><span class="w">4　何が良くなるか</span></div>
+            <div class="later"><span class="q"><b>5</b>本当にそう？</span><span class="t"><span>Show, Don&#x27;t Tell</span><i>・</i><span>メッセージ型スライド</span><i>・</i><span>シナリオに基づく実演</span></span><span class="w">来週のリハーサル</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide diagram" aria-label="6 / 28">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 01</span></div>
+          <div class="page-no">06</div>
+        </div>
+        <div class="content">
+          <p class="kicker">聞き手の疑問 1｜結局、何のサービス？</p>
           <h2>エレベーターピッチ</h2>
           <p class="concept">最初の30秒で、誰のどんな問題を解くのかを伝える。</p>
           <figure class="flow-figure">
@@ -396,11 +441,11 @@
       </div>
     </section>
 
-    <section class="slide compare" aria-label="6 / 33">
+    <section class="slide compare" aria-label="7 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>2限 ｜ エレベーターピッチ ｜ 仮想例</span></div>
-          <div class="page-no">06</div>
+          <div class="page-no">07</div>
         </div>
         <div class="content">
           <h2>推し活マップの30秒紹介</h2>
@@ -408,18 +453,19 @@
             <div><dt>悪い例</dt><dd class="phrased"><span>私たちは観光サービスをいろいろ調べ、</span><span>話し合いをして</span><span>地図サービスを作りました。</span><span>検索機能やカテゴリーも追加しました。</span></dd></div>
             <div><dt>良い例</dt><dd class="phrased"><span>日本から韓国へ聖地巡礼に行くとき、</span><span>好きなアイドルが訪れた場所を</span><span>一つずつ調べるのは大変です。</span><span>そこで、アイドルを選ぶと</span><span>ゆかりの地がひと目で分かる地図を作りました。</span></dd></div>
           </dl>
-          <div class="application"><strong>チームで試す</strong><p>30秒の紹介を書く。</p></div>
+          <div class="application"><strong>ワークシート 1</strong><p>30秒の紹介を書く。</p></div>
         </div>
       </div>
     </section>
 
-    <section class="slide diagram" aria-label="7 / 33">
+    <section class="slide diagram" aria-label="8 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 02</span></div>
-          <div class="page-no">07</div>
+          <div class="page-no">08</div>
         </div>
         <div class="content">
+          <p class="kicker">聞き手の疑問 1｜結局、何のサービス？</p>
           <h2>PREP法</h2>
           <div class="diagram-split"><div><p class="phrased concept"><span>答えを先に伝える。</span><br><span>質疑応答にも使える。</span></p></div><figure>
           <svg id="V02" aria-labelledby="V02-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 448" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
@@ -450,11 +496,11 @@
       </div>
     </section>
 
-    <section class="slide" aria-label="8 / 33">
+    <section class="slide" aria-label="9 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>2限 ｜ PREP法 ｜ 仮想例</span></div>
-          <div class="page-no">08</div>
+          <div class="page-no">09</div>
         </div>
         <div class="content">
           <h2>レシートで支出を管理する場面</h2>
@@ -464,11 +510,11 @@
       </div>
     </section>
 
-    <section class="slide structured" aria-label="9 / 33">
+    <section class="slide structured" aria-label="10 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>2限 ｜ PREP法 ｜ 仮想例</span></div>
-          <div class="page-no">09</div>
+          <div class="page-no">10</div>
         </div>
         <div class="content">
           <h2>良い例｜レシートで支出を管理する場面</h2>
@@ -478,18 +524,19 @@
             <div><dt>E：</dt><dd>例えば、コンビニのレシートを撮影すると、購入項目と金額を整理できます。</dd></div>
             <div><dt>P：</dt><dd>つまり、旅行者はレシートを一枚ずつ手入力せずに支出を管理できます。</dd></div>
           </dl>
-          <div class="application"><strong>チームで試す</strong><p>想定質問にPREPで答える。</p></div>
+          <div class="application later"><strong>来週の準備</strong><p>想定質問にPREPで答える。</p></div>
         </div>
       </div>
     </section>
 
-    <section class="slide diagram" aria-label="10 / 33">
+    <section class="slide diagram" aria-label="11 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 03</span></div>
-          <div class="page-no">10</div>
+          <div class="page-no">11</div>
         </div>
         <div class="content">
+          <p class="kicker">聞き手の疑問 2｜なぜ必要？</p>
           <h2>SCQAフレームワーク</h2>
           <div class="diagram-split"><div><p class="phrased concept"><span>今の方法で何ができて、</span><span>どこに問題が残るか。</span></p></div><figure>
           <svg id="V03" aria-labelledby="V03-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 448" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
@@ -520,11 +567,11 @@
       </div>
     </section>
 
-    <section class="slide" aria-label="11 / 33">
+    <section class="slide" aria-label="12 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>2限 ｜ SCQAフレームワーク ｜ 仮想例</span></div>
-          <div class="page-no">11</div>
+          <div class="page-no">12</div>
         </div>
         <div class="content">
           <h2>医薬品の公式情報を探す場面</h2>
@@ -535,11 +582,11 @@
       </div>
     </section>
 
-    <section class="slide structured" aria-label="12 / 33">
+    <section class="slide structured" aria-label="13 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>2限 ｜ SCQAフレームワーク ｜ 仮想例</span></div>
-          <div class="page-no">12</div>
+          <div class="page-no">13</div>
         </div>
         <div class="content">
           <h2>良い例｜医薬品の公式情報を探す場面</h2>
@@ -549,18 +596,19 @@
             <div><dt>Q：</dt><dd class="phrased"><span>韓国人旅行者が必要な公式情報を</span><span>分かりやすく確認するには</span><span>どうすればよいでしょうか。</span></dd></div>
             <div><dt>A：</dt><dd class="phrased"><span>私たちは情報を項目別に整理し、</span><span>公式の出典も確認できるサービスを企画しました。</span></dd></div>
           </dl>
-          <div class="application"><strong>チームで試す</strong><p>今の方法で残る問題を調べる。</p></div>
+          <div class="application"><strong>ワークシート 2</strong><p>今の方法で残る問題を調べる。</p></div>
         </div>
       </div>
     </section>
 
-    <section class="slide diagram" aria-label="13 / 33">
+    <section class="slide diagram" aria-label="14 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 04</span></div>
-          <div class="page-no">13</div>
+          <div class="page-no">14</div>
         </div>
         <div class="content">
+          <p class="kicker">聞き手の疑問 3｜今あるものと何が違う？</p>
           <h2>ポジショニングと差別化</h2>
           <div class="diagram-map"><div><p class="phrased concept"><span>誰にとって、</span><span>何が違うのか。</span></p><p class="aside">比較の基準を決める。</p></div><figure>
           <svg id="V04" aria-labelledby="V04-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
@@ -587,11 +635,11 @@
       </div>
     </section>
 
-    <section class="slide compare" aria-label="14 / 33">
+    <section class="slide compare" aria-label="15 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>2限 ｜ ポジショニングと差別化 ｜ 仮想例</span></div>
-          <div class="page-no">14</div>
+          <div class="page-no">15</div>
         </div>
         <div class="content">
           <h2>一般的な地図と推し活マップ</h2>
@@ -599,16 +647,16 @@
             <div><dt>悪い例</dt><dd class="phrased"><span>私たちのサービスは便利で、使いやすく、</span><span>他のサービスとの差別化ができています。</span></dd></div>
             <div><dt>良い例</dt><dd class="phrased"><span>一般的な地図は、</span><span>店名や地名が分かっているときに便利です。</span><span>私たちの地図では、</span><span>場所の名前を知らなくても、</span><span>好きなアイドルを選ぶと</span><span>韓国にあるゆかりの地を探せます。</span></dd></div>
           </dl>
-          <div class="application"><strong>チームで試す</strong><p>競合を1〜2件調べ、違いを一文で。</p></div>
+          <div class="application"><strong>ワークシート 3</strong><p>競合を1〜2件調べ、違いを一文で。</p></div>
         </div>
       </div>
     </section>
 
-    <section class="slide tabular" aria-label="15 / 33">
+    <section class="slide tabular" aria-label="16 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 04</span></div>
-          <div class="page-no">15</div>
+          <div class="page-no">16</div>
         </div>
         <div class="content">
           <h2>差別化を考える六つの視点</h2>
@@ -628,13 +676,14 @@
       </div>
     </section>
 
-    <section class="slide diagram" aria-label="16 / 33">
+    <section class="slide diagram" aria-label="17 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 05</span></div>
-          <div class="page-no">16</div>
+          <div class="page-no">17</div>
         </div>
         <div class="content">
+          <p class="kicker">聞き手の疑問 4｜使うと何が良くなる？</p>
           <h2>Before &amp; After</h2>
           <div class="diagram-map"><div><p class="phrased concept"><span>同じ場面で、</span><span>利用者の手順は</span><span>どう変わる？</span></p></div><figure>
           <svg id="V05" aria-labelledby="V05-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
@@ -671,11 +720,11 @@
       </div>
     </section>
 
-    <section class="slide compare" aria-label="17 / 33">
+    <section class="slide compare" aria-label="18 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>2限 ｜ Before &amp; After ｜ 仮想例</span></div>
-          <div class="page-no">17</div>
+          <div class="page-no">18</div>
         </div>
         <div class="content">
           <h2>ATMでの操作手順</h2>
@@ -684,18 +733,69 @@
             <div><dt>良い例</dt><dd class="phrased"><span>従来はATMの操作中に</span><span>分からない日本語が出るたび、</span><span>翻訳アプリを開く必要がありました。</span><span>私たちのサービスでは、</span><span>手順別の案内を確認しながら操作できます。</span></dd></div>
           </dl>
           <p class="reading-point">テストで確認した変化と、予想は分ける。</p>
-          <div class="application"><strong>チームで試す</strong><p>同じ場面で、利用前後を比べる。</p></div>
+          <div class="application"><strong>ワークシート 4</strong><p>同じ場面で、利用前後を比べる。</p></div>
         </div>
       </div>
     </section>
 
-    <section class="slide diagram" aria-label="18 / 33">
+    <section class="slide diagram" aria-label="19 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 06</span></div>
-          <div class="page-no">18</div>
+          <div class="page-no">19</div>
         </div>
         <div class="content">
+          <p class="kicker">聞き手の疑問 4｜使うと何が良くなる？</p>
+          <h2>FAB｜機能から利用者の価値へ</h2>
+          <div class="diagram-split"><div><p class="phrased concept"><span>その機能で、</span><span>旅行者の何が楽になる？</span></p></div><figure>
+          <svg id="V09" aria-labelledby="V09-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 336" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
+          <title id="V09-title">FAB｜機能から利用者の価値への図解</title>
+          <defs><marker id="V09-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="14" refX="8" refY="7" orient="auto"><path d="M2 2 L8 7 L2 12" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+          <rect x="20" y="5" width="720" height="91" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="70" y="60" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">F</text>
+          <text x="125" y="37" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Feature｜機能</text>
+          <text x="125" y="72" font-size="22" font-weight="500" fill="#475569" text-anchor="start">レシート画像を読み取る</text>
+          <path d="M380 100 v12" stroke="#64748b" stroke-width="2" marker-end="url(#V09-arrow)" fill="none"/>
+          <rect x="20" y="117" width="720" height="91" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="70" y="172" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">A</text>
+          <text x="125" y="149" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Advantage｜利点</text>
+          <text x="125" y="184" font-size="22" font-weight="500" fill="#475569" text-anchor="start">明細を手入力しなくてよい</text>
+          <path d="M380 212 v12" stroke="#64748b" stroke-width="2" marker-end="url(#V09-arrow)" fill="none"/>
+          <rect x="20" y="229" width="720" height="91" rx="12" fill="#e1f0e7" stroke="#c4ced9"/>
+          <text x="70" y="284" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">B</text>
+          <text x="125" y="261" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Benefit｜利用者の価値</text>
+          <text x="125" y="296" font-size="22" font-weight="500" fill="#475569" text-anchor="start">旅行中の支出管理が楽になる</text>
+          </svg>
+          </figure></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide compare" aria-label="20 / 28">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ FAB｜機能から利用者の価値へ ｜ 仮想例</span></div>
+          <div class="page-no">20</div>
+        </div>
+        <div class="content">
+          <h2>レシートの読み取りと利用者の価値</h2>
+          <dl class="example-lines">
+            <div><dt>悪い例</dt><dd>OCR機能、地図機能、フィルター機能があります。</dd></div>
+            <div><dt>良い例</dt><dd class="phrased"><span>韓国語のレシートを撮影すると内容を読み取れるので、</span><span>明細を手入力する必要がありません。</span><span>その結果、旅行中の支出管理にかける手間を減らせます。</span></dd></div>
+          </dl>
+          <div class="application"><strong>ワークシート 4</strong><p>機能ごとに、利用者の変化を書く。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide diagram" aria-label="21 / 28">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 07</span></div>
+          <div class="page-no">21</div>
+        </div>
+        <div class="content">
+          <p class="kicker">聞き手の疑問 5｜本当にそう？</p>
           <h2>Show, Don&#x27;t Tell</h2>
           <p class="concept">主張を確かめる材料は、実例・画面・観察記録・実測値・出典。</p><figure>
           <svg id="V06" aria-labelledby="V06-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
@@ -715,24 +815,11 @@
       </div>
     </section>
 
-    <section class="slide compare" aria-label="19 / 33">
+    <section class="slide tabular compare" aria-label="22 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>2限 ｜ Show, Don&#x27;t Tell ｜ 仮想例</span></div>
-          <div class="page-no">19</div>
-        </div>
-        <div class="content">
-          <h2>情報を探すのにかかる時間</h2>
-          <div class="pair"><div><h3>悪い例</h3><p class="phrased"><span>私たちのサービスは</span><span>情報をすばやく探せます。</span></p></div><div><h3>良い例</h3><p class="phrased"><span>同じ情報を探す課題で、</span><span>従来の方法では120秒、</span><span>私たちのサービスでは35秒かかりました。（仮想例）</span></p></div></div><p class="takeaway">13週目の質問・修正画面も根拠になる。</p><div class="application"><strong>チームで試す</strong><p>主張一つに、実際の根拠を一つ。</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide tabular" aria-label="20 / 33">
-      <div class="slide-inner">
-        <div class="topline">
-          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 06</span></div>
-          <div class="page-no">20</div>
+          <div class="page-no">22</div>
         </div>
         <div class="content">
           <h2>主張と根拠の伝え方</h2>
@@ -747,17 +834,19 @@
             <tr><td>差別化されています。</td><td>別々に確認していた情報をまとめて提供します。</td></tr>
           </tbody>
           </table>
+          <div class="application later"><strong>来週の準備</strong><p>主張一つに、実際の根拠を一つ。</p></div>
         </div>
       </div>
     </section>
 
-    <section class="slide diagram" aria-label="21 / 33">
+    <section class="slide diagram" aria-label="23 / 28">
       <div class="slide-inner">
         <div class="topline">
-          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 07</span></div>
-          <div class="page-no">21</div>
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 08</span></div>
+          <div class="page-no">23</div>
         </div>
         <div class="content">
+          <p class="kicker">聞き手の疑問 5｜本当にそう？</p>
           <h2>メッセージ型スライド</h2>
           <p class="concept">1枚につき、伝えたいことを一つ。結論を見出しに。</p><figure>
           <svg id="V07" aria-labelledby="V07-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 390" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
@@ -790,57 +879,37 @@
       </div>
     </section>
 
-    <section class="slide tabular compare" aria-label="22 / 33">
+    <section class="slide tabular" aria-label="24 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>2限 ｜ メッセージ型スライド ｜ 仮想例</span></div>
-          <div class="page-no">22</div>
+          <div class="page-no">24</div>
         </div>
         <div class="content">
-          <h2>見出しの書き換え｜調査と対象者</h2>
+          <h2>見出しの書き換え</h2>
           <table class="lesson-table narrow-label">
           <colgroup><col><col></colgroup>
           <thead><tr><th scope="col">悪い見出し</th><th scope="col">良い見出し</th></tr></thead>
           <tbody>
             <tr><td>市場調査</td><td>旅行者は情報の不足よりも分散に困っている</td></tr>
-            <tr><td>ターゲット分析</td><td><ul class="heading-options"><li>初めて韓国を訪れる日本人旅行者に焦点を当てた</li><li>訪韓経験の少ない日本人旅行者に焦点を当てた</li></ul></td></tr>
             <tr><td>競合分析</td><td>地名を知らなくても、推しを選べば聖地が見つかる</td></tr>
-          </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide tabular" aria-label="23 / 33">
-      <div class="slide-inner">
-        <div class="topline">
-          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 07</span></div>
-          <div class="page-no">23</div>
-        </div>
-        <div class="content">
-          <h2>見出しの書き換え｜機能・運営・改善</h2>
-          <table class="lesson-table narrow-label">
-          <colgroup><col><col></colgroup>
-          <thead><tr><th scope="col">悪い見出し</th><th scope="col">良い見出し</th></tr></thead>
-          <tbody>
             <tr><td>主な機能</td><td>レシート一枚で支出を整理する</td></tr>
-            <tr><td>収益モデル</td><td>短い旅行期間に合わせた利用券を提供する</td></tr>
-            <tr><td>利用者の反応</td><td>最初の画面でサービスの目的が伝わりにくかった</td></tr>
             <tr><td>改善点</td><td>最初の画面から主要機能を使えるように変更した</td></tr>
           </tbody>
           </table>
-          <div class="application"><strong>チームで試す</strong><p>発表の見出しを順に並べ、結論を裏づける資料を確認する。</p></div>
+          <div class="application later"><strong>来週の準備</strong><p>発表の見出しを順に並べ、結論を裏づける資料を確認する。</p></div>
         </div>
       </div>
     </section>
 
-    <section class="slide diagram" aria-label="24 / 33">
+    <section class="slide diagram" aria-label="25 / 28">
       <div class="slide-inner">
         <div class="topline">
-          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 08</span></div>
-          <div class="page-no">24</div>
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 09</span></div>
+          <div class="page-no">25</div>
         </div>
         <div class="content">
+          <p class="kicker">聞き手の疑問 5｜本当にそう？</p>
           <h2>シナリオに基づくデモンストレーション</h2>
           <p class="concept">一人の旅行者が、目的を果たすまでを実演。</p>
           <figure class="flow-figure">
@@ -868,11 +937,11 @@
       </div>
     </section>
 
-    <section class="slide compare" aria-label="25 / 33">
+    <section class="slide compare" aria-label="26 / 28">
       <div class="slide-inner">
         <div class="topline">
           <div class="course-mark"><span class="dot"></span><span>2限 ｜ シナリオに基づくデモンストレーション ｜ 仮想例</span></div>
-          <div class="page-no">25</div>
+          <div class="page-no">26</div>
         </div>
         <div class="content">
           <h2>推しが訪れた場所を探す</h2>
@@ -880,180 +949,44 @@
             <div><dt>悪い例</dt><dd class="phrased"><span>こちらがメイン画面です。</span><span>上にはメニューがあり、</span><span>このボタンを押すと</span><span>検索できます。</span><span>右にはフィルターがあり、</span><span>下には地図があります。</span></dd></div>
             <div><dt>良い例</dt><dd class="phrased"><span>韓国に到着した日本人旅行者が、</span><span>好きなアイドルの足跡をたどりたいとします。</span><span>アイドルを選ぶと、</span><span>ゆかりの地が地図に表示されます。</span><span>それぞれの場所を地図で確かめて、</span><span>今日訪ねる場所を決めます。</span></dd></div>
           </dl>
-          <div class="application"><strong>チームで試す</strong><p>一つの場面を実際の画面で実演。</p></div>
+          <div class="application later"><strong>来週の準備</strong><p>一つの場面を実際の画面で実演。</p></div>
         </div>
       </div>
     </section>
 
-    <section class="slide diagram" aria-label="26 / 33">
+    <section class="slide tabular" aria-label="27 / 28">
       <div class="slide-inner">
         <div class="topline">
-          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 09</span></div>
-          <div class="page-no">26</div>
-        </div>
-        <div class="content">
-          <h2>FAB｜機能から利用者の価値へ</h2>
-          <div class="diagram-split"><div><p class="phrased concept"><span>その機能で、</span><span>旅行者の何が楽になる？</span></p></div><figure>
-          <svg id="V09" aria-labelledby="V09-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 336" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
-          <title id="V09-title">FAB｜機能から利用者の価値への図解</title>
-          <defs><marker id="V09-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="14" refX="8" refY="7" orient="auto"><path d="M2 2 L8 7 L2 12" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-          <rect x="20" y="5" width="720" height="91" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
-          <text x="70" y="60" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">F</text>
-          <text x="125" y="37" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Feature｜機能</text>
-          <text x="125" y="72" font-size="22" font-weight="500" fill="#475569" text-anchor="start">レシート画像を読み取る</text>
-          <path d="M380 100 v12" stroke="#64748b" stroke-width="2" marker-end="url(#V09-arrow)" fill="none"/>
-          <rect x="20" y="117" width="720" height="91" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
-          <text x="70" y="172" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">A</text>
-          <text x="125" y="149" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Advantage｜利点</text>
-          <text x="125" y="184" font-size="22" font-weight="500" fill="#475569" text-anchor="start">明細を手入力しなくてよい</text>
-          <path d="M380 212 v12" stroke="#64748b" stroke-width="2" marker-end="url(#V09-arrow)" fill="none"/>
-          <rect x="20" y="229" width="720" height="91" rx="12" fill="#e1f0e7" stroke="#c4ced9"/>
-          <text x="70" y="284" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">B</text>
-          <text x="125" y="261" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Benefit｜利用者の価値</text>
-          <text x="125" y="296" font-size="22" font-weight="500" fill="#475569" text-anchor="start">旅行中の支出管理が楽になる</text>
-          </svg>
-          </figure></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide compare" aria-label="27 / 33">
-      <div class="slide-inner">
-        <div class="topline">
-          <div class="course-mark"><span class="dot"></span><span>2限 ｜ FAB｜機能から利用者の価値へ ｜ 仮想例</span></div>
+          <div class="course-mark"><span class="dot"></span><span>3限 ｜ チーム作業 ｜ Activity 13</span></div>
           <div class="page-no">27</div>
         </div>
         <div class="content">
-          <h2>レシートの読み取りと利用者の価値</h2>
-          <dl class="example-lines">
-            <div><dt>悪い例</dt><dd>OCR機能、地図機能、フィルター機能があります。</dd></div>
-            <div><dt>良い例</dt><dd class="phrased"><span>韓国語のレシートを撮影すると内容を読み取れるので、</span><span>明細を手入力する必要がありません。</span><span>その結果、旅行中の支出管理にかける手間を減らせます。</span></dd></div>
-          </dl>
-          <div class="application"><strong>チームで試す</strong><p>機能ごとに、利用者の変化を書く。</p></div>
+          <h2>最終ブリーフィングの骨組みを作る</h2>
+          <div class="steps">
+            <div><b>1</b><h3>30秒の紹介</h3><p class="tech">エレベーターピッチ</p><p class="write">誰に・問題・<br>解決・価値を<br>3〜4文で</p></div>
+            <div><b>2</b><h3>なぜ必要か</h3><p class="tech">SCQA</p><p class="write">今の方法を試し、<br>残る問題を書く</p></div>
+            <div><b>3</b><h3>何が違うか</h3><p class="tech">ポジショニング</p><p class="write">競合を1〜2件、<br>違いを一文で</p></div>
+            <div><b>4</b><h3>何が良くなるか</h3><p class="tech">Before &amp; After・FAB</p><p class="write">利用の前後と、<br>機能ごとの変化</p></div>
+          </div>
+          <p class="takeaway">続けて読み、聞き手に確認。必要な理由と既存サービスとの違いを、一文で言えるか。</p>
         </div>
       </div>
     </section>
 
-    <section class="slide tabular" aria-label="28 / 33">
+    <section class="slide" aria-label="28 / 28">
       <div class="slide-inner">
         <div class="topline">
-          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 09</span></div>
+          <div class="course-mark"><span class="dot"></span><span>3限 ｜ 来週の準備</span></div>
           <div class="page-no">28</div>
         </div>
         <div class="content">
-          <h2>機能と利用者の価値</h2>
-          <table class="lesson-table narrow-label">
-          <colgroup><col><col></colgroup>
-          <thead><tr><th scope="col">機能</th><th scope="col">利用者の価値</th></tr></thead>
-          <tbody>
-            <tr><td>多言語表示</td><td>自分の言語で必要な情報を確認できる</td></tr>
-            <tr><td>地図</td><td>興味のある場所を中心に訪問ルートを考えられる</td></tr>
-            <tr><td>OCR</td><td>レシートを手入力しなくてよい</td></tr>
-            <tr><td>フィルター</td><td>自分の旅行条件に合わない情報を除ける</td></tr>
-            <tr><td>手順別案内</td><td>次の操作が分からず迷う場面を減らせる</td></tr>
-          </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide tabular" aria-label="29 / 33">
-      <div class="slide-inner">
-        <div class="topline">
-          <div class="course-mark"><span class="dot"></span><span>2限 ｜ 九つの技術の整理</span></div>
-          <div class="page-no">29</div>
-        </div>
-        <div class="content">
-          <h2>導入・必要性・差別化</h2>
-          <table class="lesson-table equal">
-          <colgroup><col><col></colgroup>
-          <thead><tr><th scope="col">聞き手が困ること</th><th scope="col">使える技術</th></tr></thead>
-          <tbody>
-            <tr><td>説明が長くなる</td><td>エレベーターピッチ</td></tr>
-            <tr><td>結論が分からない</td><td>PREP法</td></tr>
-            <tr><td>なぜ必要なのかが伝わらない</td><td>SCQAフレームワーク</td></tr>
-            <tr><td>既存サービスとの違いが見えない</td><td>ポジショニングと差別化</td></tr>
-          </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide tabular" aria-label="30 / 33">
-      <div class="slide-inner">
-        <div class="topline">
-          <div class="course-mark"><span class="dot"></span><span>2限 ｜ 九つの技術の整理</span></div>
-          <div class="page-no">30</div>
-        </div>
-        <div class="content">
-          <h2>利用者の変化とその根拠</h2>
-          <table class="lesson-table equal">
-          <colgroup><col><col></colgroup>
-          <thead><tr><th scope="col">聞き手が困ること</th><th scope="col">使える技術</th></tr></thead>
-          <tbody>
-            <tr><td>何が改善するのかが見えない</td><td>Before &amp; After</td></tr>
-            <tr><td>主張を信じる根拠がない</td><td>Show, Don&#x27;t Tell</td></tr>
-            <tr><td>スライドの要点が見えない</td><td>メッセージ型スライド</td></tr>
-            <tr><td>実際の使い方が想像できない</td><td>シナリオに基づく実演</td></tr>
-            <tr><td>利用者の利点が見えない</td><td>FAB</td></tr>
-          </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide tabular" aria-label="31 / 33">
-      <div class="slide-inner">
-        <div class="topline">
-          <div class="course-mark"><span class="dot"></span><span>3限 ｜ 最終ブリーフィングの設計</span></div>
-          <div class="page-no">31</div>
-        </div>
-        <div class="content">
-          <h2>導入から利用者の価値まで</h2>
-          <table class="lesson-table work">
-          <colgroup><col><col><col></colgroup>
-          <thead><tr><th scope="col">作業</th><th scope="col">使う技術</th><th scope="col">用意するもの</th></tr></thead>
-          <tbody>
-            <tr><td>30秒のサービス紹介</td><td>エレベーターピッチ・PREP</td><td>発表の導入</td></tr>
-            <tr><td>既存の方法と残る問題</td><td>SCQA</td><td>必要性を示す説明</td></tr>
-            <tr><td>競合サービスとの比較</td><td>ポジショニング</td><td>違いを伝える一文</td></tr>
-            <tr><td>利用前後の比較</td><td>Before &amp; After・FAB</td><td>利用者にとっての価値</td></tr>
-          </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide tabular" aria-label="32 / 33">
-      <div class="slide-inner">
-        <div class="topline">
-          <div class="course-mark"><span class="dot"></span><span>3限 ｜ 最終ブリーフィングの設計</span></div>
-          <div class="page-no">32</div>
-        </div>
-        <div class="content">
-          <h2>根拠・見出し・実演の準備</h2>
-          <table class="lesson-table work materials">
-          <colgroup><col><col><col></colgroup>
-          <thead><tr><th scope="col">作業</th><th scope="col">使う技術</th><th scope="col">用意するもの</th></tr></thead>
-          <tbody>
-            <tr><td>根拠を選ぶ</td><td>Show, Don&#x27;t Tell</td><td>調査結果・テスト記録・画面</td></tr>
-            <tr><td>見出しを並べる</td><td>メッセージ型スライド</td><td>発表の流れ</td></tr>
-            <tr><td>利用場面を一つ選ぶ</td><td>シナリオに基づく実演</td><td>実演の台本</td></tr>
-          </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide" aria-label="33 / 33">
-      <div class="slide-inner">
-        <div class="topline">
-          <div class="course-mark"><span class="dot"></span><span>3限 ｜ チームで確認</span></div>
-          <div class="page-no">33</div>
-        </div>
-        <div class="content">
-          <h2>最後に、聞き手に確認</h2>
-          <p class="intro">このサービスが必要な理由は？</p><p class="question">既存サービスとの違いを、一文で言えますか？</p><p class="takeaway">手元の資料　13週目の修正記録 ／ プロトタイプ ／ 競合・代替サービスの調査資料</p>
+          <h2>来週のリハーサルまでに</h2>
+          <dl class="lesson-rows">
+            <div><dt>根拠</dt><dd>主張一つに、実際の根拠を一つ。</dd></div>
+            <div><dt>見出し</dt><dd>発表の見出しを順に並べ、結論を裏づける資料を確認。</dd></div>
+            <div><dt>実演</dt><dd>一つの場面を、実際の画面で。</dd></div>
+            <div><dt>質疑応答</dt><dd>想定質問にPREPで答える。</dd></div>
+          </dl>
         </div>
       </div>
     </section>
