@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="日本観光サービス キャップストーンデザイン 14週目 サービスの価値と違いを伝えるブリーフィング" />
+  <title>日本観光サービス キャップストーンデザイン｜14週目 サービスの価値と違いを伝えるブリーフィング</title>
+  <style>
+    :root {
+      --red: #e60023;
+      --canvas: #ffffff;
+      --soft: #fbfbf9;
+      --panel: #f4f4f0;
+      --line: #d8d8d1;
+      --ink: #11110f;
+      --body: #343430;
+      --muted: #686861;
+      --ash: #92928b;
+      --matte: #e8e8e3;
+      --deck-scale: 1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--matte);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button { font: inherit; }
+
+    .deck {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: var(--soft);
+      container-type: size;
+      transform: translate(-50%, -50%) scale(var(--deck-scale));
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 7cqh 7cqw 6cqh;
+      overflow: hidden;
+      background: var(--soft);
+    }
+
+    .slide.active { display: flex; }
+
+    .slide-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: min(1280px, 100%);
+      height: 100%;
+      margin: 0 auto;
+    }
+
+    .topline {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .course-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dot {
+      flex: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .page-no {
+      color: var(--ash);
+      font-variant-numeric: tabular-nums;
+    }
+
+    h1,
+    h2,
+    h3,
+    p { margin: 0; }
+
+    h1,
+    h2,
+    .statement,
+    .prompt { text-wrap: balance; }
+
+    h1 {
+      font-size: clamp(50px, 6.2cqw, 88px);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+    }
+
+    h2 {
+      max-width: 1180px;
+      font-size: clamp(38px, 4.1cqw, 64px);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+    }
+
+    h3 {
+      font-size: clamp(24px, 2.1cqw, 34px);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .guide-title {
+      font-size: clamp(42px, 4.2cqw, 64px);
+      letter-spacing: -0.03em;
+    }
+
+    .question-guide-title {
+      font-size: clamp(38px, 3.6cqw, 54px);
+      line-height: 1.18;
+    }
+
+    .lead {
+      max-width: 1040px;
+      margin-top: 28px;
+      color: var(--body);
+      font-size: clamp(24px, 2.15cqw, 33px);
+      line-height: 1.45;
+    }
+
+    .sub {
+      max-width: 1040px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: clamp(21px, 1.7cqw, 26px);
+      line-height: 1.55;
+    }
+
+    .accent { color: var(--red); }
+
+    .center {
+      align-items: center;
+      text-align: center;
+    }
+
+    .cover-title {
+      max-width: 1080px;
+      font-size: clamp(42px, 4.8cqw, 72px);
+      line-height: 1.08;
+    }
+
+    .cover-topic {
+      max-width: 980px;
+      margin-top: 26px;
+      color: #9a3f4d;
+      font-size: clamp(34px, 2.9cqw, 46px);
+      line-height: 1.2;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+
+    .cover-instructor {
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: clamp(20px, 1.6cqw, 25px);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .controls {
+      position: fixed;
+      right: 18px;
+      bottom: 16px;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      opacity: 0.12;
+      transition: opacity 150ms ease;
+    }
+
+    .controls:hover,
+    .controls:focus-within { opacity: 1; }
+
+    .controls button {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .controls { transition: none; }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .controls { display: none; }
+    }
+
+    .content { width: 100%; }
+    .content :is(h2, p, dd, td) { word-break: auto-phrase; }
+    .structured .lesson-rows dd { text-wrap: balance; }
+    .intro, .concept, .question { margin-top: 26px; line-height: 1.5; text-wrap: pretty; }
+    .intro, .concept { font-size: 32px; }
+    .question { font-size: 40px; font-weight: 650; }
+    .takeaway { margin-top: 24px; font-size: 27px; line-height: 1.45; color: var(--body); text-wrap: pretty; }
+    .aside { margin-top: 14px; font-size: 23px; line-height: 1.45; color: var(--muted); }
+    .lesson-rows { margin: 26px 0 0; }
+    .lesson-rows > div { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 29px; line-height: 1.45; }
+    .lesson-rows dt { font-weight: 650; }
+    .lesson-rows dd { margin: 0; text-wrap: pretty; }
+    .structured .lesson-rows > div { grid-template-columns: 64px 1fr; gap: 12px; padding: 10px 0; font-size: 28px; }
+    .structured dt { color: #9a3f4d; }
+    .lesson-table { width: 100%; border-collapse: collapse; margin-top: 24px; table-layout: fixed; font-size: 29px; line-height: 1.4; }
+    .lesson-table th, .lesson-table td { padding: 12px 12px 12px 0; text-align: left; border-bottom: 1px solid var(--line); text-wrap: pretty; }
+    .lesson-table th { font-size: 22px; color: var(--muted); }
+    .lesson-table td:first-child { font-weight: 600; }
+    .compare .lesson-table :is(td, th) { padding-block: 7px; }
+    .narrow-label th:first-child { width: 29%; }
+    .work th:first-child { width: 36%; }
+    .work th:nth-child(2) { width: 31%; }
+    figure { margin: 25px 0 0; }
+    svg { display: block; width: 100%; height: auto; font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; }
+    .diagram-split, .diagram-map { display: grid; align-items: center; gap: 28px; margin-top: 28px; }
+    .diagram-split { grid-template-columns: 1fr 63%; }
+    .diagram-map { grid-template-columns: 1fr 68%; }
+    .diagram-split figure, .diagram-map figure, .diagram-split .concept, .diagram-map .concept { margin: 0; }
+    .diagram-map .concept, .diagram-split .concept { font-size: 32px; text-wrap: balance; }
+    .pair { display: grid; grid-template-columns: 38% 1fr; gap: 42px; margin-top: 28px; }
+    .pair > div, .quotation { border-top: 2px solid var(--line); padding-top: 16px; }
+    .pair h3, .quotation h3 { margin-bottom: 12px; font-size: 24px; color: var(--muted); }
+    .pair > div:last-child h3 { color: #9a3f4d; }
+    .pair p, .quotation p { font-size: 29px; line-height: 1.5; text-wrap: pretty; }
+    .quotation { margin-top: 30px; }
+    .application { display: flex; align-items: baseline; gap: 22px; background: var(--panel); border-left: 3px solid #9a3f4d; margin-top: 22px; padding: 16px 22px; }
+    .application strong { white-space: nowrap; font-size: 22px; }
+    .application p { font-size: 27px; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <!-- 講義原本 Notion 428fa81fdf6181d8bb96f354992ddace。V01〜V09は原稿のインラインSVG。 -->
+  <main class="deck" aria-live="polite">
+    <section class="slide active cover" aria-label="1 / 35">
+      <div class="slide-inner center">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>聖公会大学 ｜ 2026年度 後期 ｜ 14週目</span></div>
+          <div class="page-no">01</div>
+        </div>
+        <h1 class="cover-title">日本観光サービス<br>キャップストーンデザイン</h1>
+        <p class="cover-topic">サービスの価値と違いを伝えるブリーフィング</p>
+        <p class="cover-instructor">担当 崔ナリ</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="2 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>1限 ｜ 導入</span></div>
+          <div class="page-no">02</div>
+        </div>
+        <div class="content">
+          <h2>1分で説明するとしたら</h2>
+          <p class="intro">3か月かけて作ったサービスを、初めて見る人に紹介します。</p><p class="question">何から話しますか？</p><p class="takeaway">良いブリーフィングとは、サービスを説明するだけではなく、なぜそのサービスが必要なのかを相手に納得してもらうことです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="3 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>1限 ｜ 授業の流れ</span></div>
+          <div class="page-no">03</div>
+        </div>
+        <div class="content">
+          <h2>最終ブリーフィングまで</h2>
+          <dl class="lesson-rows">
+            <div><dt>13週目</dt><dd>相互フィードバックで問題を見つける</dd></div>
+            <div><dt>14週目</dt><dd>フィードバックを反映し、競合サービスと比較して説明を組み立てる</dd></div>
+            <div><dt>15週目</dt><dd>日本語でのブリーフィング・実演・質疑応答のリハーサル</dd></div>
+            <div><dt>16週目</dt><dd>最終サービスブリーフィング</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="4 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>1限 ｜ ブリーフィングの目的</span></div>
+          <div class="page-no">04</div>
+        </div>
+        <div class="content">
+          <h2>一般的な発表とサービスブリーフィング</h2>
+          <table class="lesson-table equal">
+          <thead><tr><th scope="col">一般的な発表</th><th scope="col">サービスブリーフィング</th></tr></thead>
+          <tbody>
+            <tr><td>何を調べたか</td><td>何を発見したか</td></tr>
+            <tr><td>何を作ったか</td><td>なぜ作ったか</td></tr>
+            <tr><td>どんな機能があるか</td><td>利用者は何ができるか</td></tr>
+            <tr><td>どれだけ努力したか</td><td>どんな価値を提供するか</td></tr>
+            <tr><td>自分が伝えたい内容</td><td>聞き手が判断するために必要な内容</td></tr>
+          </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="5 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>1限 ｜ チーム作業</span></div>
+          <div class="page-no">05</div>
+        </div>
+        <div class="content">
+          <h2>既存の方法で、どんな問題が残るか</h2>
+          <dl class="lesson-rows">
+            <div><dt>前回の修正</dt><dd>13週目のフィードバックをもとにサービスを修正する。</dd></div>
+            <div><dt>比較する相手</dt><dd>自分たちのサービスがなければ、旅行者は何を使う？</dd></div>
+            <div><dt>必要性と違い</dt><dd>既存サービスや代替手段を実際に調べ、残る問題を比べる。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide diagram" aria-label="6 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 01</span></div>
+          <div class="page-no">06</div>
+        </div>
+        <div class="content">
+          <h2>エレベーターピッチ</h2>
+          <p class="concept">対象者・問題・解決策・価値を短時間で伝え、聞き手の関心を引く。</p><figure>
+          <svg id="V01" aria-labelledby="V01-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 210" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
+          <title id="V01-title">エレベーターピッチの図解</title>
+          <defs><marker id="V01-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs>
+          <rect x="15" y="30" width="220" height="145" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="125" y="78" font-size="32" font-weight="700" fill="#243448" text-anchor="middle">誰に</text>
+          <text x="125" y="126" font-size="22" font-weight="500" fill="#243448" text-anchor="middle">対象者</text>
+          <path d="M238 103 L249.5 103" stroke="#64748b" stroke-width="3" marker-end="url(#V01-arrow)" fill="none"/>
+          <rect x="257.5" y="30" width="220" height="145" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="367.5" y="78" font-size="32" font-weight="700" fill="#243448" text-anchor="middle">どんな問題</text>
+          <text x="367.5" y="126" font-size="22" font-weight="500" fill="#243448" text-anchor="middle">困っていること</text>
+          <path d="M480.5 103 L492 103" stroke="#64748b" stroke-width="3" marker-end="url(#V01-arrow)" fill="none"/>
+          <rect x="500" y="30" width="220" height="145" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="610" y="78" font-size="32" font-weight="700" fill="#243448" text-anchor="middle">どう解決するか</text>
+          <text x="610" y="126" font-size="22" font-weight="500" fill="#243448" text-anchor="middle">サービス</text>
+          <path d="M723 103 L734.5 103" stroke="#64748b" stroke-width="3" marker-end="url(#V01-arrow)" fill="none"/>
+          <rect x="742.5" y="30" width="220" height="145" rx="12" fill="#e1f0e7" stroke="#c4ced9"/>
+          <text x="852.5" y="78" font-size="32" font-weight="700" fill="#243448" text-anchor="middle">どんな価値</text>
+          <text x="852.5" y="126" font-size="22" font-weight="500" fill="#243448" text-anchor="middle">利用者の変化</text>
+          </svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide compare" aria-label="7 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ エレベーターピッチ ｜ 仮想例</span></div>
+          <div class="page-no">07</div>
+        </div>
+        <div class="content">
+          <h2>推し活マップの30秒紹介</h2>
+          <div class="pair"><div><h3>悪い例</h3><p>私たちは観光サービスをいろいろ調べ、話し合いをして地図サービスを作りました。検索機能やカテゴリーも追加しました。</p></div><div><h3>良い例</h3><p>日本で推し活を楽しむ旅行者は、コラボカフェやイベントの情報を別々に探す必要があります。私たちは、それらを一か所で確認し、訪問先を決められる地図を作りました。</p></div></div><p class="takeaway">最初の30秒で、利用者が抱える問題からサービスの全体像まで伝わる。制作の経緯は短く。</p><div class="application"><strong>チームで試す</strong><p>30秒で話せるサービス紹介を書く。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide diagram" aria-label="8 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 02</span></div>
+          <div class="page-no">08</div>
+        </div>
+        <div class="content">
+          <h2>PREP法</h2>
+          <div class="diagram-split"><div><p class="concept">結論、理由、具体例の順に話し、最後に結論に戻る。質疑応答にも使える。</p></div><figure>
+          <svg id="V02" aria-labelledby="V02-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 448" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
+          <title id="V02-title">PREP法の図解</title>
+          <defs><marker id="V02-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs>
+          <rect x="20" y="5" width="720" height="91" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="70" y="60" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">P</text>
+          <text x="125" y="37" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Point｜結論</text>
+          <text x="125" y="72" font-size="22" font-weight="500" fill="#475569" text-anchor="start">何を伝えたいか</text>
+          <path d="M380 97 L380 112" stroke="#64748b" stroke-width="3" marker-end="url(#V02-arrow)" fill="none"/>
+          <rect x="20" y="117" width="720" height="91" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="70" y="172" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">R</text>
+          <text x="125" y="149" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Reason｜理由</text>
+          <text x="125" y="184" font-size="22" font-weight="500" fill="#475569" text-anchor="start">なぜそう考えるのか</text>
+          <path d="M380 209 L380 224" stroke="#64748b" stroke-width="3" marker-end="url(#V02-arrow)" fill="none"/>
+          <rect x="20" y="229" width="720" height="91" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="70" y="284" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">E</text>
+          <text x="125" y="261" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Example｜具体例</text>
+          <text x="125" y="296" font-size="22" font-weight="500" fill="#475569" text-anchor="start">どんな事例・根拠があるか</text>
+          <path d="M380 321 L380 336" stroke="#64748b" stroke-width="3" marker-end="url(#V02-arrow)" fill="none"/>
+          <rect x="20" y="341" width="720" height="91" rx="12" fill="#e1f0e7" stroke="#c4ced9"/>
+          <text x="70" y="396" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">P</text>
+          <text x="125" y="373" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Point｜結論</text>
+          <text x="125" y="408" font-size="22" font-weight="500" fill="#475569" text-anchor="start">結局、何が重要なのか</text>
+          </svg>
+          </figure></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="9 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ PREP法 ｜ 仮想例</span></div>
+          <div class="page-no">09</div>
+        </div>
+        <div class="content">
+          <h2>レシートで支出を管理する場面</h2>
+          <div class="quotation"><h3>悪い例</h3><p>日本旅行ではレシートをたくさんもらいます。日本語で書いてあり、為替の計算も必要です。それでいろいろな機能を考えました。</p></div><p class="takeaway">最初に主張が分かると、理由と具体例が何を支えているのかを追いやすい。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide structured" aria-label="10 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ PREP法 ｜ 仮想例</span></div>
+          <div class="page-no">10</div>
+        </div>
+        <div class="content">
+          <h2>良い例｜レシートで支出を管理する場面</h2>
+          <dl class="lesson-rows">
+            <div><dt>P：</dt><dd>私たちのサービスは、日本旅行中の支出管理を支援します。</dd></div>
+            <div><dt>R：</dt><dd>日本語のレシートを読み取り、毎回換算するのは手間がかかるからです。</dd></div>
+            <div><dt>E：</dt><dd>例えば、コンビニのレシートを撮影すると、購入項目と金額を整理できます。</dd></div>
+            <div><dt>P：</dt><dd>つまり、旅行者はレシートを一枚ずつ手入力せずに支出を管理できます。</dd></div>
+          </dl><div class="application"><strong>チームで試す</strong><p>想定質問を一つ選び、PREPで答える。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide diagram" aria-label="11 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 03</span></div>
+          <div class="page-no">11</div>
+        </div>
+        <div class="content">
+          <h2>SCQAフレームワーク</h2>
+          <div class="diagram-split"><div><p class="concept">今の方法でできることを確認し、残る問題から問いを立てる。サービスが必要な理由を組み立てる。</p><p class="aside">今日の中心となる考え方。</p></div><figure>
+          <svg id="V03" aria-labelledby="V03-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 448" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
+          <title id="V03-title">SCQAフレームワークの図解</title>
+          <defs><marker id="V03-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs>
+          <rect x="20" y="5" width="720" height="91" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="70" y="60" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">S</text>
+          <text x="125" y="37" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Situation｜現状</text>
+          <text x="125" y="72" font-size="22" font-weight="500" fill="#475569" text-anchor="start">今はどうしているか</text>
+          <path d="M380 97 L380 112" stroke="#64748b" stroke-width="3" marker-end="url(#V03-arrow)" fill="none"/>
+          <rect x="20" y="117" width="720" height="91" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="70" y="172" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">C</text>
+          <text x="125" y="149" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Complication｜問題</text>
+          <text x="125" y="184" font-size="22" font-weight="500" fill="#475569" text-anchor="start">何が解決されていないか</text>
+          <path d="M380 209 L380 224" stroke="#64748b" stroke-width="3" marker-end="url(#V03-arrow)" fill="none"/>
+          <rect x="20" y="229" width="720" height="91" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="70" y="284" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">Q</text>
+          <text x="125" y="261" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Question｜問い</text>
+          <text x="125" y="296" font-size="22" font-weight="500" fill="#475569" text-anchor="start">どうすれば解決できるか</text>
+          <path d="M380 321 L380 336" stroke="#64748b" stroke-width="3" marker-end="url(#V03-arrow)" fill="none"/>
+          <rect x="20" y="341" width="720" height="91" rx="12" fill="#e1f0e7" stroke="#c4ced9"/>
+          <text x="70" y="396" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">A</text>
+          <text x="125" y="373" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Answer｜答え</text>
+          <text x="125" y="408" font-size="22" font-weight="500" fill="#475569" text-anchor="start">私たちのサービスは何か</text>
+          </svg>
+          </figure></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="12 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ SCQAフレームワーク ｜ 仮想例</span></div>
+          <div class="page-no">12</div>
+        </div>
+        <div class="content">
+          <h2>医薬品の公式情報を探す場面</h2>
+          <div class="quotation"><h3>悪い例</h3><p>日本語が分からない旅行者は薬を買うときに困ります。そこで薬の情報サービスを作りました。</p></div><p class="takeaway">翻訳や検索で解決できる範囲を示すと、新しいサービスが必要な理由が伝わる。</p><p class="aside">公式情報と出典の確認を支援する例。薬を服用するかどうかの判断は扱わない。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide structured" aria-label="13 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ SCQAフレームワーク ｜ 仮想例</span></div>
+          <div class="page-no">13</div>
+        </div>
+        <div class="content">
+          <h2>良い例｜医薬品の公式情報を探す場面</h2>
+          <dl class="lesson-rows">
+            <div><dt>S：</dt><dd>旅行者は翻訳アプリや検索で医薬品情報を確認できます。</dd></div>
+            <div><dt>C：</dt><dd>ただ、表示を翻訳するだけでは、効能や用法、注意事項をまとめて理解しにくい場合があります。</dd></div>
+            <div><dt>Q：</dt><dd>韓国人旅行者が必要な公式情報を分かりやすく確認するにはどうすればよいでしょうか。</dd></div>
+            <div><dt>A：</dt><dd>私たちは情報を項目別に整理し、公式の出典も確認できるサービスを企画しました。</dd></div>
+          </dl><div class="application"><strong>チームで試す</strong><p>既存の方法と残る問題を、実際の調査で確認する。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide diagram" aria-label="14 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 04</span></div>
+          <div class="page-no">14</div>
+        </div>
+        <div class="content">
+          <h2>ポジショニングと差別化</h2>
+          <div class="diagram-map"><div><p class="concept">競合や代替手段と比較し、特定の利用者にとっての価値を示す。</p><p class="aside">位置は仮の例。優劣を決めつけず、実際に調べて比較する。</p></div><figure>
+          <svg id="V04" aria-labelledby="V04-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
+          <title id="V04-title">ポジショニングと差別化の図解</title>
+          <defs><marker id="V04-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs>
+          <rect x="510" y="85" width="410" height="205" fill="#e1f0e7"/>
+          <path d="M100 55 V505 H950 M100 290 H935 M510 85 V505" stroke="#94a3b8" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+          <text x="110" y="38" font-size="25" font-weight="600" fill="#243448" text-anchor="start">特定の旅行目的に特化</text>
+          <text x="110" y="542" font-size="24" font-weight="500" fill="#243448" text-anchor="start">一般的な情報</text>
+          <text x="100" y="580" font-size="24" font-weight="500" fill="#243448" text-anchor="start">情報が分散</text>
+          <text x="940" y="580" font-size="24" font-weight="500" fill="#243448" text-anchor="end">情報が統合</text>
+          <circle cx="230" cy="390" r="9" fill="#64748b"/>
+          <text x="230" y="365" font-size="26" font-weight="500" fill="#243448" text-anchor="middle">一般検索</text>
+          <circle cx="640" cy="430" r="9" fill="#64748b"/>
+          <text x="640" y="405" font-size="26" font-weight="500" fill="#243448" text-anchor="middle">一般的な地図</text>
+          <circle cx="270" cy="160" r="9" fill="#64748b"/>
+          <text x="270" y="135" font-size="26" font-weight="500" fill="#243448" text-anchor="middle">ファンコミュニティ</text>
+          <circle cx="740" cy="170" r="13" fill="#23764d"/>
+          <text x="740" y="145" font-size="26" font-weight="700" fill="#23764d" text-anchor="middle">私たちのサービス</text>
+          <text x="940" y="70" font-size="18" font-weight="500" fill="#64748b" text-anchor="end">仮想例：実際の位置は調査で確認</text>
+          </svg>
+          </figure></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide compare" aria-label="15 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ポジショニングと差別化 ｜ 仮想例</span></div>
+          <div class="page-no">15</div>
+        </div>
+        <div class="content">
+          <h2>一般的な地図と推し活マップ</h2>
+          <div class="pair"><div><h3>悪い例</h3><p>私たちのサービスは便利で、使いやすく、他のサービスとの差別化ができています。</p></div><div><h3>良い例</h3><p>一般的な地図サービスは幅広い場所を探すのに便利です。一方、私たちのサービスは推し活を目的とする旅行者に向け、コラボ期間、イベント、グッズ販売場所をまとめて確認できるように設計しました。</p></div></div><p class="takeaway">「誰にとって、何が違うか」を、比較するサービスと基準を挙げて説明する。</p><div class="application"><strong>チームで試す</strong><p>実在する競合サービスを1〜2件調べ、違いを一文で書く。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="16 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 04</span></div>
+          <div class="page-no">16</div>
+        </div>
+        <div class="content">
+          <h2>差別化を考える六つの視点</h2>
+          <table class="lesson-table narrow-label">
+          <thead><tr><th scope="col">比較の基準</th><th scope="col">確認する問い</th></tr></thead>
+          <tbody>
+            <tr><td>対象者</td><td>既存サービスでは十分に考慮されていないのは誰か。</td></tr>
+            <tr><td>利用場面</td><td>旅行中のどんな瞬間に焦点を当てるか。</td></tr>
+            <tr><td>情報</td><td>どんな基準で情報を提供するか。</td></tr>
+            <tr><td>手順</td><td>どの行動や手続きが減るか。</td></tr>
+            <tr><td>機能</td><td>これまで難しかった何ができるようになるか。</td></tr>
+            <tr><td>連携</td><td>別々に探していたどの情報やサービスをつなぐか。</td></tr>
+          </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide diagram" aria-label="17 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 05</span></div>
+          <div class="page-no">17</div>
+        </div>
+        <div class="content">
+          <h2>Before &amp; After</h2>
+          <div class="diagram-map"><div><p class="concept">同じ場面で、利用前と利用後の行動・体験を比べる。</p></div><figure>
+          <svg id="V05" aria-labelledby="V05-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
+          <title id="V05-title">Before &amp; Afterの図解</title>
+          <defs><marker id="V05-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs>
+          <text x="245" y="40" font-size="31" font-weight="700" fill="#243448" text-anchor="middle">Before｜利用前</text>
+          <text x="755" y="40" font-size="31" font-weight="700" fill="#23764d" text-anchor="middle">After｜利用後</text>
+          <rect x="30" y="65" width="430" height="62" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="245" y="105" font-size="25" font-weight="500" fill="#243448" text-anchor="middle">ATMに到着</text>
+          <path d="M245 130 L245 149" stroke="#64748b" stroke-width="3" marker-end="url(#V05-arrow)" fill="none"/>
+          <rect x="30" y="153" width="430" height="62" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="245" y="193" font-size="25" font-weight="500" fill="#243448" text-anchor="middle">日本語のメニューを確認</text>
+          <path d="M245 218 L245 237" stroke="#64748b" stroke-width="3" marker-end="url(#V05-arrow)" fill="none"/>
+          <rect x="30" y="241" width="430" height="62" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="245" y="281" font-size="25" font-weight="500" fill="#243448" text-anchor="middle">翻訳アプリを開く</text>
+          <path d="M245 306 L245 325" stroke="#64748b" stroke-width="3" marker-end="url(#V05-arrow)" fill="none"/>
+          <rect x="30" y="329" width="430" height="62" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="245" y="369" font-size="25" font-weight="500" fill="#243448" text-anchor="middle">ATMの操作に戻る</text>
+          <path d="M245 394 L245 413" stroke="#64748b" stroke-width="3" marker-end="url(#V05-arrow)" fill="none"/>
+          <rect x="30" y="417" width="430" height="62" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="245" y="457" font-size="25" font-weight="500" fill="#243448" text-anchor="middle">次の画面で再び迷う</text>
+          <rect x="540" y="65" width="430" height="62" rx="12" fill="#e1f0e7" stroke="#c4ced9"/>
+          <text x="755" y="105" font-size="25" font-weight="500" fill="#243448" text-anchor="middle">ATMに到着</text>
+          <path d="M755 130 L755 149" stroke="#64748b" stroke-width="3" marker-end="url(#V05-arrow)" fill="none"/>
+          <rect x="540" y="153" width="430" height="62" rx="12" fill="#e1f0e7" stroke="#c4ced9"/>
+          <text x="755" y="193" font-size="25" font-weight="500" fill="#243448" text-anchor="middle">手順別ガイドを確認</text>
+          <path d="M755 218 L755 237" stroke="#64748b" stroke-width="3" marker-end="url(#V05-arrow)" fill="none"/>
+          <rect x="540" y="241" width="430" height="62" rx="12" fill="#e1f0e7" stroke="#c4ced9"/>
+          <text x="755" y="281" font-size="25" font-weight="500" fill="#243448" text-anchor="middle">案内に沿って操作する</text>
+          <text x="500" y="515" font-size="20" font-weight="500" fill="#64748b" text-anchor="middle">※ 想定した利用場面の比較</text>
+          </svg>
+          </figure></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide compare" aria-label="18 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ Before &amp; After ｜ 仮想例</span></div>
+          <div class="page-no">18</div>
+        </div>
+        <div class="content">
+          <h2>ATMでの操作手順</h2>
+          <div class="pair"><div><h3>悪い例</h3><p>ATMの使い方、画像による案内、翻訳機能があります。</p></div><div><h3>良い例</h3><p>従来はATMの操作中に分からない日本語が出るたび、翻訳アプリを開く必要がありました。私たちのサービスでは、手順別の案内を確認しながら操作できます。</p></div></div><p class="takeaway">機能の数を伝えるより、使う手順の変化を見せる。テストで確認した変化と予想を区別する。</p><div class="application"><strong>チームで試す</strong><p>同じ利用場面で、使う前と後の手順を比べる。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide diagram" aria-label="19 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 06</span></div>
+          <div class="page-no">19</div>
+        </div>
+        <div class="content">
+          <h2>Show, Don&#x27;t Tell</h2>
+          <p class="concept">画面・事例・観察記録・数値・出典を示し、聞き手が主張を確かめられるようにする。</p><figure>
+          <svg id="V06" aria-labelledby="V06-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
+          <title id="V06-title">Show, Don&#x27;t Tellの図解</title>
+          <defs><marker id="V06-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs>
+          <text x="40" y="35" font-size="26" font-weight="700" fill="#243448" text-anchor="start">同じ情報を探すのにかかった時間（仮想データ）</text>
+          <text x="40" y="88" font-size="25" font-weight="600" fill="#243448" text-anchor="start">従来の方法</text>
+          <rect x="40" y="103" width="840" height="42" rx="5" fill="#64748b"/>
+          <text x="900" y="134" font-size="30" font-weight="700" fill="#243448" text-anchor="start">120秒</text>
+          <text x="40" y="205" font-size="25" font-weight="600" fill="#243448" text-anchor="start">私たちのサービス</text>
+          <rect x="40" y="220" width="245" height="42" rx="5" fill="#23764d"/>
+          <text x="305" y="251" font-size="30" font-weight="700" fill="#23764d" text-anchor="start">35秒</text>
+          <text x="40" y="306" font-size="20" font-weight="500" fill="#64748b" text-anchor="start">※ 説明用の仮想値。実測していない数値を発表に使わない。</text>
+          </svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide compare" aria-label="20 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ Show, Don&#x27;t Tell ｜ 仮想例</span></div>
+          <div class="page-no">20</div>
+        </div>
+        <div class="content">
+          <h2>情報を探すのにかかる時間</h2>
+          <div class="pair"><div><h3>悪い例</h3><p>私たちのサービスは情報をすばやく探せます。</p></div><div><h3>良い例</h3><p>同じ情報を探す課題で、従来の方法では120秒、私たちのサービスでは35秒かかりました。（仮想例）</p></div></div><p class="takeaway">数値は実測した場合に使う。13週目に出た質問や、その後に修正した画面も根拠になる。</p><div class="application"><strong>チームで試す</strong><p>主張を一つ選び、実際の根拠を一つ添える。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="21 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 06</span></div>
+          <div class="page-no">21</div>
+        </div>
+        <div class="content">
+          <h2>主張と根拠の伝え方</h2>
+          <table class="lesson-table narrow-label">
+          <thead><tr><th scope="col">悪い例</th><th scope="col">良い例</th></tr></thead>
+          <tbody>
+            <tr><td>使いやすいです。</td><td>最初の画面から目的の機能を選べます。</td></tr>
+            <tr><td>便利です。</td><td>複数のページの情報を一画面で確認できます。</td></tr>
+            <tr><td>信頼できます。</td><td>公式の出典と確認日を表示しました。</td></tr>
+            <tr><td>利用者中心です。</td><td>利用テストで迷った箇所をもとにボタンの位置を変更しました。</td></tr>
+            <tr><td>差別化されています。</td><td>別々に確認していた情報をまとめて提供します。</td></tr>
+          </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide diagram" aria-label="22 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 07</span></div>
+          <div class="page-no">22</div>
+        </div>
+        <div class="content">
+          <h2>メッセージ型スライド</h2>
+          <p class="concept">1枚で伝えたい主張を一つ決め、その主張をタイトルにする。</p><figure>
+          <svg id="V07" aria-labelledby="V07-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 390" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
+          <title id="V07-title">メッセージ型スライドの図解</title>
+          <defs><marker id="V07-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs>
+          <text x="275" y="32" font-size="25" font-weight="700" fill="#9a3e3e" text-anchor="middle">悪い例</text>
+          <rect x="15" y="55" width="525" height="295" rx="12" fill="#fafafa" stroke="#c4ced9"/>
+          <text x="277" y="103" font-size="32" font-weight="700" fill="#243448" text-anchor="middle">市場調査</text>
+          <path d="M55 120 H500" stroke="#cbd5e1"/>
+          <rect x="100" y="172" width="55" height="110" fill="#b8c5d3"/>
+          <rect x="195" y="210" width="55" height="72" fill="#b8c5d3"/>
+          <rect x="290" y="229" width="55" height="53" fill="#b8c5d3"/>
+          <rect x="385" y="252" width="55" height="30" fill="#b8c5d3"/>
+          <path d="M60 282 H495" stroke="#94a3b8"/>
+          <text x="277" y="319" font-size="19" font-weight="500" fill="#64748b" text-anchor="middle">情報探索で感じた困難（架空例）</text>
+          <text x="820" y="32" font-size="25" font-weight="700" fill="#23764d" text-anchor="middle">良い例</text>
+          <rect x="560" y="55" width="525" height="295" rx="12" fill="#fafafa" stroke="#c4ced9"/>
+          <text x="822" y="103" font-size="25" font-weight="700" fill="#243448" text-anchor="middle">情報の分散が旅行者を困らせる</text>
+          <path d="M600 120 H1045" stroke="#cbd5e1"/>
+          <rect x="645" y="172" width="55" height="110" fill="#2563eb"/>
+          <rect x="740" y="210" width="55" height="72" fill="#b8c5d3"/>
+          <rect x="835" y="229" width="55" height="53" fill="#b8c5d3"/>
+          <rect x="930" y="252" width="55" height="30" fill="#b8c5d3"/>
+          <path d="M605 282 H1040" stroke="#94a3b8"/>
+          <text x="822" y="319" font-size="19" font-weight="500" fill="#64748b" text-anchor="middle">情報探索で感じた困難（架空例）</text>
+          <text x="550" y="380" font-size="20" font-weight="500" fill="#64748b" text-anchor="middle">※ 同じ仮想グラフでも見出しで伝わることが変わる</text>
+          </svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide compare" aria-label="23 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ メッセージ型スライド ｜ 仮想例</span></div>
+          <div class="page-no">23</div>
+        </div>
+        <div class="content">
+          <h2>見出しに何を書くか</h2>
+          <table class="lesson-table narrow-label">
+          <thead><tr><th scope="col">悪い例</th><th scope="col">良い例</th></tr></thead>
+          <tbody>
+            <tr><td>市場調査</td><td>旅行者は情報の不足よりも分散に困っている</td></tr>
+            <tr><td>ターゲット分析</td><td>初めて日本を訪れる旅行者に焦点を当てた</td></tr>
+            <tr><td>主な機能</td><td>レシート一枚で支出を整理する</td></tr>
+            <tr><td>改善点</td><td>最初の画面から主要機能を使えるように変更した</td></tr>
+          </tbody>
+          </table><p class="takeaway">タイトルを順に読むと発表の筋道が通るか、それぞれの結論を資料で裏づけられるかを確かめる。</p><div class="application"><strong>チームで試す</strong><p>最終ブリーフィングのタイトルだけを順に並べる。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="24 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 07</span></div>
+          <div class="page-no">24</div>
+        </div>
+        <div class="content">
+          <h2>見出しの書き換え｜調査から機能まで</h2>
+          <table class="lesson-table narrow-label">
+          <thead><tr><th scope="col">悪い見出し</th><th scope="col">良い見出し</th></tr></thead>
+          <tbody>
+            <tr><td>市場調査</td><td>情報の分散が旅行者を困らせる</td></tr>
+            <tr><td>ターゲット分析</td><td>日本訪問の経験が少ない旅行者に焦点を当てた</td></tr>
+            <tr><td>競合分析</td><td>一般的な地図と違い、推し活の目的に特化する</td></tr>
+            <tr><td>主な機能</td><td>レシート一枚で支出を整理する</td></tr>
+          </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="25 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 07</span></div>
+          <div class="page-no">25</div>
+        </div>
+        <div class="content">
+          <h2>見出しの書き換え｜運営と改善</h2>
+          <table class="lesson-table narrow-label">
+          <thead><tr><th scope="col">悪い見出し</th><th scope="col">良い見出し</th></tr></thead>
+          <tbody>
+            <tr><td>収益モデル</td><td>短い旅行期間に合わせた利用券を提供する</td></tr>
+            <tr><td>利用者の反応</td><td>最初の画面でサービスの目的が伝わりにくかった</td></tr>
+            <tr><td>改善点</td><td>最初の画面から主要機能を使えるように変更した</td></tr>
+          </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide diagram" aria-label="26 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 08</span></div>
+          <div class="page-no">26</div>
+        </div>
+        <div class="content">
+          <h2>シナリオに基づくデモンストレーション</h2>
+          <p class="concept">メニューの紹介は絞り、一人の利用者が問題を解決する場面を実演する。</p><figure>
+          <svg id="V08" aria-labelledby="V08-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 210" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
+          <title id="V08-title">シナリオに基づくデモンストレーションの図解</title>
+          <defs><marker id="V08-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs>
+          <rect x="15" y="30" width="220" height="145" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="125" y="78" font-size="32" font-weight="700" fill="#243448" text-anchor="middle">利用者</text>
+          <text x="125" y="126" font-size="22" font-weight="500" fill="#243448" text-anchor="middle">誰が使うか</text>
+          <path d="M238 103 L249.5 103" stroke="#64748b" stroke-width="3" marker-end="url(#V08-arrow)" fill="none"/>
+          <rect x="257.5" y="30" width="220" height="145" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="367.5" y="78" font-size="32" font-weight="700" fill="#243448" text-anchor="middle">状況</text>
+          <text x="367.5" y="126" font-size="22" font-weight="500" fill="#243448" text-anchor="middle">どんな場面か</text>
+          <path d="M480.5 103 L492 103" stroke="#64748b" stroke-width="3" marker-end="url(#V08-arrow)" fill="none"/>
+          <rect x="500" y="30" width="220" height="145" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="610" y="78" font-size="32" font-weight="700" fill="#243448" text-anchor="middle">行動</text>
+          <text x="610" y="126" font-size="22" font-weight="500" fill="#243448" text-anchor="middle">何をするか</text>
+          <path d="M723 103 L734.5 103" stroke="#64748b" stroke-width="3" marker-end="url(#V08-arrow)" fill="none"/>
+          <rect x="742.5" y="30" width="220" height="145" rx="12" fill="#e1f0e7" stroke="#c4ced9"/>
+          <text x="852.5" y="78" font-size="32" font-weight="700" fill="#243448" text-anchor="middle">結果</text>
+          <text x="852.5" y="126" font-size="22" font-weight="500" fill="#243448" text-anchor="middle">何が解決したか</text>
+          </svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide compare" aria-label="27 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ シナリオに基づくデモンストレーション ｜ 仮想例</span></div>
+          <div class="page-no">27</div>
+        </div>
+        <div class="content">
+          <h2>今日行けるコラボカフェを探す</h2>
+          <div class="pair"><div><h3>悪い例</h3><p>こちらがメイン画面です。上にはメニューがあり、このボタンを押すと検索できます。右にはフィルターがあり、下には地図があります。</p></div><div><h3>良い例</h3><p>日本に到着した韓国人旅行者が、今日行けるコラボカフェを探しているとします。旅行日と好きなアイドルを選びます。条件に合う場所が表示され、カフェを選ぶとイベント情報と位置を確認できます。こうして訪問先を決められます。</p></div></div><p class="takeaway">操作する人とその理由、操作の結果をたどると、一連の利用体験が伝わる。</p><div class="application"><strong>チームで試す</strong><p>代表的な利用場面を一つ選び、実際の画面で実演する。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide diagram" aria-label="28 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 09</span></div>
+          <div class="page-no">28</div>
+        </div>
+        <div class="content">
+          <h2>FAB｜機能から利用者の価値へ</h2>
+          <div class="diagram-split"><div><p class="concept">機能が生む利点を確かめ、その結果、利用者の行動がどう変わるかを説明する。</p></div><figure>
+          <svg id="V09" aria-labelledby="V09-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 336" width="100%" role="img" font-family="Noto Sans JP, sans-serif">
+          <title id="V09-title">FAB｜機能から利用者の価値への図解</title>
+          <defs><marker id="V09-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs>
+          <rect x="20" y="5" width="720" height="91" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="70" y="60" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">F</text>
+          <text x="125" y="37" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Feature｜機能</text>
+          <text x="125" y="72" font-size="22" font-weight="500" fill="#475569" text-anchor="start">レシート画像を読み取る</text>
+          <path d="M380 97 L380 112" stroke="#64748b" stroke-width="3" marker-end="url(#V09-arrow)" fill="none"/>
+          <rect x="20" y="117" width="720" height="91" rx="12" fill="#eef2f6" stroke="#c4ced9"/>
+          <text x="70" y="172" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">A</text>
+          <text x="125" y="149" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Advantage｜利点</text>
+          <text x="125" y="184" font-size="22" font-weight="500" fill="#475569" text-anchor="start">明細を手入力しなくてよい</text>
+          <path d="M380 209 L380 224" stroke="#64748b" stroke-width="3" marker-end="url(#V09-arrow)" fill="none"/>
+          <rect x="20" y="229" width="720" height="91" rx="12" fill="#e1f0e7" stroke="#c4ced9"/>
+          <text x="70" y="284" font-size="42" font-weight="700" fill="#245b73" text-anchor="middle">B</text>
+          <text x="125" y="261" font-size="27" font-weight="700" fill="#243448" text-anchor="start">Benefit｜利用者の価値</text>
+          <text x="125" y="296" font-size="22" font-weight="500" fill="#475569" text-anchor="start">旅行中の支出管理が楽になる</text>
+          </svg>
+          </figure></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide compare" aria-label="29 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ FAB｜機能から利用者の価値へ ｜ 仮想例</span></div>
+          <div class="page-no">29</div>
+        </div>
+        <div class="content">
+          <h2>レシートの読み取りと利用者の価値</h2>
+          <div class="pair"><div><h3>悪い例</h3><p>OCR機能、地図機能、フィルター機能があります。</p></div><div><h3>良い例</h3><p>レシートを撮影すると内容を読み取れるので、明細を手入力する必要がありません。その結果、旅行中の支出管理にかける手間を減らせます。</p></div></div><p class="takeaway">「撮影して読み取る」から「手入力が省ける」、さらに「旅行中の支出管理が楽になる」へ。</p><div class="application"><strong>チームで試す</strong><p>主な機能ごとに、利用者にとって何が変わるかを書く。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="30 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ ブリーフィングの技術 09</span></div>
+          <div class="page-no">30</div>
+        </div>
+        <div class="content">
+          <h2>機能と利用者の価値</h2>
+          <table class="lesson-table narrow-label">
+          <thead><tr><th scope="col">機能</th><th scope="col">利用者の価値</th></tr></thead>
+          <tbody>
+            <tr><td>多言語表示</td><td>自分の言語で必要な情報を確認できる</td></tr>
+            <tr><td>地図</td><td>興味のある場所を中心に訪問ルートを考えられる</td></tr>
+            <tr><td>OCR</td><td>レシートを手入力しなくてよい</td></tr>
+            <tr><td>フィルター</td><td>自分の旅行条件に合わない情報を除ける</td></tr>
+            <tr><td>手順別案内</td><td>次の操作が分からず迷う場面を減らせる</td></tr>
+          </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="31 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ 九つの技術の整理</span></div>
+          <div class="page-no">31</div>
+        </div>
+        <div class="content">
+          <h2>導入・必要性・差別化</h2>
+          <table class="lesson-table equal">
+          <thead><tr><th scope="col">聞き手が困ること</th><th scope="col">使える技術</th></tr></thead>
+          <tbody>
+            <tr><td>説明が長くなる</td><td>エレベーターピッチ</td></tr>
+            <tr><td>結論が分からない</td><td>PREP法</td></tr>
+            <tr><td>なぜ必要なのかが伝わらない</td><td>SCQAフレームワーク</td></tr>
+            <tr><td>既存サービスとの違いが分からない</td><td>ポジショニングと差別化</td></tr>
+          </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="32 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>2限 ｜ 九つの技術の整理</span></div>
+          <div class="page-no">32</div>
+        </div>
+        <div class="content">
+          <h2>利用者の変化とその根拠</h2>
+          <table class="lesson-table equal">
+          <thead><tr><th scope="col">聞き手が困ること</th><th scope="col">使える技術</th></tr></thead>
+          <tbody>
+            <tr><td>何が改善するのかが見えない</td><td>Before &amp; After</td></tr>
+            <tr><td>主張を信じる根拠がない</td><td>Show, Don&#x27;t Tell</td></tr>
+            <tr><td>スライドの要点が見えない</td><td>メッセージ型スライド</td></tr>
+            <tr><td>実際の使い方が想像できない</td><td>シナリオに基づくデモンストレーション</td></tr>
+            <tr><td>機能は分かるが、利用者にとっての利点が見えない</td><td>FAB｜機能から利用者の価値へ</td></tr>
+          </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="33 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>3限 ｜ 最終ブリーフィングの設計</span></div>
+          <div class="page-no">33</div>
+        </div>
+        <div class="content">
+          <h2>導入から利用者の価値まで</h2>
+          <table class="lesson-table work">
+          <thead><tr><th scope="col">チームで行うこと</th><th scope="col">使う技術</th><th scope="col">用意するもの</th></tr></thead>
+          <tbody>
+            <tr><td>30秒のサービス紹介</td><td>エレベーターピッチ・PREP</td><td>発表の導入</td></tr>
+            <tr><td>既存の方法と残る問題</td><td>SCQA</td><td>必要性を示す説明</td></tr>
+            <tr><td>競合サービスとの比較</td><td>ポジショニング</td><td>違いを伝える一文</td></tr>
+            <tr><td>利用前後の比較</td><td>Before &amp; After・FAB</td><td>利用者にとっての価値</td></tr>
+          </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="34 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>3限 ｜ 最終ブリーフィングの設計</span></div>
+          <div class="page-no">34</div>
+        </div>
+        <div class="content">
+          <h2>根拠・見出し・実演の準備</h2>
+          <table class="lesson-table work">
+          <thead><tr><th scope="col">チームで行うこと</th><th scope="col">使う技術</th><th scope="col">用意するもの</th></tr></thead>
+          <tbody>
+            <tr><td>主張を支える根拠の準備</td><td>Show, Don&#x27;t Tell</td><td>調査結果・テスト記録・画面</td></tr>
+            <tr><td>スライドの見出しを書く</td><td>メッセージ型スライド</td><td>発表の流れ</td></tr>
+            <tr><td>代表的な利用場面を選ぶ</td><td>シナリオに基づく実演</td><td>実演の台本</td></tr>
+          </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="35 / 35">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>3限 ｜ チームで確認</span></div>
+          <div class="page-no">35</div>
+        </div>
+        <div class="content">
+          <h2>聞き手に一文で説明してもらう</h2>
+          <p class="intro">なぜこのサービスが必要か。既存のサービスと何が違うか。</p><p class="question">発表を聞いた人は、その違いを自分の言葉で説明できる？</p><p class="takeaway">使う資料　13週目のフィードバックと修正結果、チームのプロトタイプ、競合・代替サービスの調査資料</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="controls" aria-label="スライド操作">
+    <button id="prev" type="button" aria-label="前のスライド">←</button>
+    <button id="next" type="button" aria-label="次のスライド">→</button>
+  </div>
+
+  <script>
+    (() => {
+      const deck = document.querySelector(".deck");
+      const slides = [...document.querySelectorAll(".slide")];
+      const deckWidth = 1280;
+      const deckHeight = 720;
+      let index = 0;
+
+      function fitDeck() {
+        const scale = Math.min(window.innerWidth / deckWidth, window.innerHeight / deckHeight);
+        deck.style.setProperty("--deck-scale", String(scale));
+      }
+
+      function show(target) {
+        index = Math.max(0, Math.min(target, slides.length - 1));
+        slides.forEach((slide, slideIndex) => {
+          const isActive = slideIndex === index;
+          slide.classList.toggle("active", isActive);
+          slide.setAttribute("aria-hidden", String(!isActive));
+        });
+        history.replaceState(null, "", `#${index + 1}`);
+      }
+
+      function next() { show(index + 1); }
+      function previous() { show(index - 1); }
+
+      document.getElementById("next").addEventListener("click", next);
+      document.getElementById("prev").addEventListener("click", previous);
+      window.addEventListener("resize", fitDeck, { passive: true });
+      document.addEventListener("fullscreenchange", fitDeck);
+
+      document.addEventListener("keydown", (event) => {
+        if (["ArrowRight", "PageDown", " "].includes(event.key)) {
+          event.preventDefault();
+          next();
+        }
+        if (["ArrowLeft", "PageUp"].includes(event.key)) {
+          event.preventDefault();
+          previous();
+        }
+        if (event.key === "Home") {
+          event.preventDefault();
+          show(0);
+        }
+        if (event.key === "End") {
+          event.preventDefault();
+          show(slides.length - 1);
+        }
+        if (event.key.toLowerCase() === "f") {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (event.target.closest("a, button")) return;
+        const deckRect = deck.getBoundingClientRect();
+        const insideDeck = event.clientX >= deckRect.left
+          && event.clientX <= deckRect.right
+          && event.clientY >= deckRect.top
+          && event.clientY <= deckRect.bottom;
+        if (!insideDeck) return;
+        const horizontalPosition = (event.clientX - deckRect.left) / deckRect.width;
+        if (horizontalPosition > 0.72) next();
+        else if (horizontalPosition < 0.28) previous();
+      });
+
+      function openHash() {
+        const page = Number.parseInt(location.hash.slice(1), 10);
+        show(Number.isFinite(page) ? page - 1 : 0);
+      }
+      window.addEventListener("hashchange", openHash);
+      fitDeck();
+      openHash();
+    })();
+  </script>
+</body>
+</html>
