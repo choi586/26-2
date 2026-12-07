@@ -254,6 +254,63 @@
     .resource-links a { color: #a33346; font-size: 23px; text-underline-offset: 5px; }
     .phrase { display: inline-block; white-space: nowrap; }
     .closing { margin: 0; font-size: 56px; line-height: 1.35; }
+    .spoken-rows > div { font-size: 27px; padding: 9px 0; }
+    .spoken-rows dd, .spoken-examples li { text-wrap: balance; }
+    .checklist-open {
+      margin-top: 28px;
+      padding: 10px 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: #9a3f4d;
+      font-size: 26px;
+      cursor: pointer;
+    }
+    #final-checklist {
+      width: min(880px, calc(100vw - 32px));
+      max-height: calc(100dvh - 32px);
+      padding: 0 24px 24px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--soft);
+      color: var(--ink);
+      overflow: auto;
+    }
+    #final-checklist::backdrop { background: #11110f91; }
+    .checklist-header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--soft);
+    }
+    .checklist-header h2 { font-size: clamp(20px, 4vw, 30px); }
+    .checklist-header form { display: flex; align-items: center; gap: 12px; margin: 0; }
+    .checklist-header button {
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      cursor: pointer;
+    }
+    .checklist-group { border: 0; padding: 0; margin: 22px 0 0; min-inline-size: 0; }
+    .checklist-group legend { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .checklist-group label {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+      line-height: 1.5;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .checklist-group input { flex: none; margin: 0; accent-color: #9a3f4d; }
   </style>
 </head>
 <body>
@@ -327,7 +384,12 @@
         </div>
         <div class="content">
           <h2>発表前に確認すること</h2>
-          <ul class="checks"><li>URL・QRコードを開き、主な機能を実際に動かす。</li><li>必要な理由と既存サービスとの違いを、根拠とともに示す。</li><li>実装した機能と今後の課題を分ける。</li></ul>
+          <dl class="rows">
+            <div><dt>サービス本体</dt><dd>別の端末で開き、主な機能を最後まで試す。</dd></div>
+            <div><dt>ブリーフィング資料</dt><dd>見出しを順に読み、必要性・違い・根拠が伝わるか確認する。</dd></div>
+            <div><dt>発表準備</dt><dd>本番の順番で、時間を計りながら実演まで通す。</dd></div>
+          </dl>
+          <button type="button" class="checklist-open" aria-haspopup="dialog">最終チェックリストを開く（16項目）</button>
         </div>
       </div>
     </section>
@@ -356,7 +418,7 @@
         </div>
         <div class="content">
           <h2>資料から分かることを話す</h2>
-          <p class="lead">数字や文章が何を示し、サービスにどう関わるかを伝える。</p><ul class="checks"><li>「このデータから、〜ということが分かります。」</li><li>「ここで注目していただきたいのは、〜です。」</li></ul>
+          <p class="lead">数字や文章が何を示し、サービスにどう関わるかを伝える。</p><ul class="checks spoken-examples"><li>「この比較から、一般的な地図では、店名や地名が手がかりになることが分かります。」</li><li>「ここで注目していただきたいのは、店名が分からなくても、アイドルの名前から場所を探せる点です。」</li></ul>
         </div>
       </div>
     </section>
@@ -369,12 +431,12 @@
         </div>
         <div class="content">
           <h2>発表をつなぐ表現</h2>
-          <dl class="rows">
-            <div><dt>問題を示す</dt><dd>まず、〜について説明します。</dd></div>
-            <div><dt>既存の方法と比べる</dt><dd>一方、私たちのサービスでは〜。</dd></div>
-            <div><dt>実演を始める</dt><dd>では、実際の画面をご覧ください。</dd></div>
-            <div><dt>要点をまとめる</dt><dd>つまり、〜ということです。</dd></div>
-            <div><dt>発表者が交代する</dt><dd>続いて、〇〇さんが説明します。</dd></div>
+          <dl class="rows spoken-rows">
+            <div><dt>問題を示す</dt><dd>まず、日本から韓国へ聖地巡礼に行く旅行者が、訪問先を探すときの課題を説明します。</dd></div>
+            <div><dt>既存の方法と比べる</dt><dd>一方、私たちの地図では、好きなアイドルの名前からゆかりの地を探せます。</dd></div>
+            <div><dt>実演を始める</dt><dd>では、実際の画面で、アイドルを選んでから訪問先を決めるまでの流れをご覧ください。</dd></div>
+            <div><dt>要点をまとめる</dt><dd>つまり、地名を知らなくても、好きなアイドルを手がかりに訪問先を決められます。</dd></div>
+            <div><dt>発表者が交代する</dt><dd>続いて、田中さんが、このサービスの実演を担当します。</dd></div>
           </dl>
         </div>
       </div>
@@ -417,6 +479,41 @@
     </section>
   </main>
 
+  <dialog id="final-checklist" aria-labelledby="checklist-title">
+    <div class="checklist-header">
+      <h2 id="checklist-title">最終チェックリスト</h2>
+      <form method="dialog">
+        <output id="checklist-progress" aria-label="確認済みの項目数" aria-live="polite">0 / 16</output>
+        <button type="submit" autofocus>閉じる</button>
+      </form>
+    </div>
+    <fieldset class="checklist-group">
+      <legend>サービス本体</legend>
+      <label><input type="checkbox"><span>QRコードとサービスのURLから正常にアクセスできる。</span></label>
+      <label><input type="checkbox"><span>他の人の端末でも動作する。</span></label>
+      <label><input type="checkbox"><span>主な機能を最初から最後まで使える。</span></label>
+      <label><input type="checkbox"><span>仮の文言や不要なボタンが残っていない。</span></label>
+      <label><input type="checkbox"><span>実際に動く機能と実装予定の機能を区別している。</span></label>
+    </fieldset>
+    <fieldset class="checklist-group">
+      <legend>ブリーフィング資料</legend>
+      <label><input type="checkbox"><span>見出しだけを順に読んでも、話の筋が通る。</span></label>
+      <label><input type="checkbox"><span>1枚に一つのメッセージを載せている。</span></label>
+      <label><input type="checkbox"><span>サービスが必要な理由と、既存サービスとの違いが明確になっている。</span></label>
+      <label><input type="checkbox"><span>根拠と出典が示されている。</span></label>
+      <label><input type="checkbox"><span>測定していない数値を使っていない。</span></label>
+      <label><input type="checkbox"><span>フィードバックを受ける前と後の変化が分かる。</span></label>
+    </fieldset>
+    <fieldset class="checklist-group">
+      <legend>発表準備</legend>
+      <label><input type="checkbox"><span>日本語の原稿が完成している。</span></label>
+      <label><input type="checkbox"><span>チーム内で発表の順番が決まっている。</span></label>
+      <label><input type="checkbox"><span>実演の担当者と進め方が決まっている。</span></label>
+      <label><input type="checkbox"><span>実演を含め、発表が10〜15分に収まる。</span></label>
+      <label><input type="checkbox"><span>実演のトラブルに備え、画面のスクリーンショットを用意している。</span></label>
+    </fieldset>
+  </dialog>
+
   <div class="controls" aria-label="スライド操作">
     <button id="prev" type="button" aria-label="前のスライド">←</button>
     <button id="next" type="button" aria-label="次のスライド">→</button>
@@ -429,6 +526,17 @@
       const deckWidth = 1280;
       const deckHeight = 720;
       let index = 0;
+      const checklist = document.getElementById("final-checklist");
+      const checklistItems = [...checklist.querySelectorAll('input[type="checkbox"]')];
+      const progress = document.getElementById("checklist-progress");
+
+      document.querySelector(".checklist-open").addEventListener("click", () => {
+        checklist.showModal();
+      });
+      checklist.addEventListener("change", () => {
+        const checked = checklistItems.filter(item => item.checked).length;
+        progress.value = checked + " / " + checklistItems.length;
+      });
 
       function fitDeck() {
         const scale = Math.min(window.innerWidth / deckWidth, window.innerHeight / deckHeight);
@@ -454,6 +562,7 @@
       document.addEventListener("fullscreenchange", fitDeck);
 
       document.addEventListener("keydown", (event) => {
+        if (checklist.open || checklist.contains(event.target)) return;
         if (event.key === " " && event.target.closest("button")) return;
         if (["ArrowRight", "PageDown", " "].includes(event.key)) {
           event.preventDefault();
@@ -478,6 +587,7 @@
       });
 
       document.addEventListener("click", (event) => {
+        if (checklist.open || checklist.contains(event.target)) return;
         if (event.target.closest("a, button")) return;
         const deckRect = deck.getBoundingClientRect();
         const insideDeck = event.clientX >= deckRect.left
