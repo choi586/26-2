@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>日本観光サービス キャップストーンデザイン｜15週目 最終確認と日本語ブリーフィングの練習</title>
+  <style>
+    :root {
+      --red: #e60023;
+      --canvas: #ffffff;
+      --soft: #fbfbf9;
+      --panel: #f4f4f0;
+      --line: #d8d8d1;
+      --ink: #11110f;
+      --body: #343430;
+      --muted: #686861;
+      --ash: #92928b;
+      --matte: #e8e8e3;
+      --deck-scale: 1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--matte);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button { font: inherit; }
+
+    .deck {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: var(--soft);
+      container-type: size;
+      transform: translate(-50%, -50%) scale(var(--deck-scale));
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 7cqh 7cqw 6cqh;
+      overflow: hidden;
+      background: var(--soft);
+    }
+
+    .slide.active { display: flex; }
+
+    .slide-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: min(1280px, 100%);
+      height: 100%;
+      margin: 0 auto;
+    }
+
+    .topline {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .course-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dot {
+      flex: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .page-no {
+      color: var(--ash);
+      font-variant-numeric: tabular-nums;
+    }
+
+    h1,
+    h2,
+    h3,
+    p { margin: 0; }
+
+    h1,
+    h2,
+    .statement,
+    .prompt { text-wrap: balance; }
+
+    h1 {
+      font-size: clamp(50px, 6.2cqw, 88px);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+    }
+
+    h2 {
+      max-width: 1180px;
+      font-size: clamp(38px, 4.1cqw, 64px);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+    }
+
+    h3 {
+      font-size: clamp(24px, 2.1cqw, 34px);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .guide-title {
+      font-size: clamp(42px, 4.2cqw, 64px);
+      letter-spacing: -0.03em;
+    }
+
+    .question-guide-title {
+      font-size: clamp(38px, 3.6cqw, 54px);
+      line-height: 1.18;
+    }
+
+    .lead {
+      max-width: 1040px;
+      margin-top: 28px;
+      color: var(--body);
+      font-size: clamp(24px, 2.15cqw, 33px);
+      line-height: 1.45;
+    }
+
+    .sub {
+      max-width: 1040px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: clamp(21px, 1.7cqw, 26px);
+      line-height: 1.55;
+    }
+
+    .accent { color: var(--red); }
+
+    .center {
+      align-items: center;
+      text-align: center;
+    }
+
+    .cover-title {
+      max-width: 1080px;
+      font-size: clamp(42px, 4.8cqw, 72px);
+      line-height: 1.08;
+    }
+
+    .cover-topic {
+      max-width: 980px;
+      margin-top: 26px;
+      color: #9a3f4d;
+      font-size: clamp(34px, 2.9cqw, 46px);
+      line-height: 1.2;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+
+    .cover-instructor {
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: clamp(20px, 1.6cqw, 25px);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .controls {
+      position: fixed;
+      right: 18px;
+      bottom: 16px;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      opacity: 0.12;
+      transition: opacity 150ms ease;
+    }
+
+    .controls:hover,
+    .controls:focus-within { opacity: 1; }
+
+    .controls button {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .controls { transition: none; }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .controls { display: none; }
+    }
+
+    .content { width: 100%; }
+    .lead { font-size: 30px; margin-top: 22px; }
+    .rows, .checks, .examples, .outline { margin: 28px 0 0; }
+    .rows > div, .examples > div {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 20px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 29px;
+      line-height: 1.45;
+    }
+    .rows dt { font-weight: 650; }
+    .rows dd, .examples dd { margin: 0; }
+    .examples > div { grid-template-columns: 106px minmax(0, 1fr); padding: 18px 0; }
+    .examples dt { color: var(--muted); }
+    .examples > div:last-child dt { color: #9a3f4d; }
+    .checks { padding-inline-start: 1.25em; font-size: 31px; line-height: 1.55; }
+    .checks li + li { margin-top: 12px; }
+    .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 34px; list-style: none; padding: 0; }
+    .check-grid li { display: flex; align-items: baseline; gap: 14px; }
+    .check-grid li + li { margin-top: 0; }
+    .check-grid li::before { content: "□"; color: var(--muted); }
+    .outline { display: grid; grid-template-columns: 1fr 1fr; column-gap: 42px; }
+    .outline ol { margin: 0; padding-inline-start: 2em; font-size: 27px; line-height: 1.62; }
+    .resource-links { display: flex; gap: 32px; margin-top: 22px; }
+    .resource-links a { color: #a33346; font-size: 23px; text-underline-offset: 5px; }
+    .phrase { display: inline-block; white-space: nowrap; }
+    .closing { margin: 0; font-size: 56px; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <!-- 講義原本：Notion 42ffa81fdf6181db82c7ed75064c95f9 -->
+  <main class="deck" aria-live="polite">
+    <section class="slide active" aria-label="1 / 11">
+      <div class="slide-inner center">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>聖公会大学 ｜ 2026年度 後期 ｜ 15週目</span></div>
+          <div class="page-no">01</div>
+        </div>
+        <h1 class="cover-title">日本観光サービス<br>キャップストーンデザイン</h1>
+        <p class="cover-topic">最終確認と日本語ブリーフィングの練習</p>
+        <p class="cover-instructor">担当 崔ナリ</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="2 / 11">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>今日の進め方</span></div>
+          <div class="page-no">02</div>
+        </div>
+        <div class="content">
+          <h2>今日の授業</h2>
+          <dl class="rows">
+            <div><dt>10分</dt><dd>最終発表の要件と、提出前の確認</dd></div>
+            <div><dt>20分</dt><dd>伝わる日本語で話す練習</dd></div>
+            <div><dt>残りの時間</dt><dd>チームで資料を仕上げ、実演を含めて練習</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="3 / 11">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>最終確認</span></div>
+          <div class="page-no">03</div>
+        </div>
+        <div class="content">
+          <h2>最終発表と提出</h2>
+          <dl class="rows">
+            <div><dt>発表日</dt><dd>16週目・12月15日（火）</dd></div>
+            <div><dt>発表</dt><dd>日本語で10〜15分（実演を含む）</dd></div>
+            <div><dt>質疑応答</dt><dd>韓国語で10分</dd></div>
+            <div><dt>提出期限</dt><dd>12月15日（火）23:59</dd></div>
+          </dl><p class="resource-links"><a href="https://app.notion.com/p/428fa81fdf61812ea6bbe2b215ab5404" target="_blank" rel="noopener noreferrer">最終ブリーフィングの提出・構成案内 ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="4 / 11">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>最終確認</span></div>
+          <div class="page-no">04</div>
+        </div>
+        <div class="content">
+          <h2>発表資料に入れる12項目</h2>
+          <div class="outline"><ol start="1"><li>表紙</li><li>30秒のサービス紹介</li><li>課題と根拠</li><li>今の方法と残る課題</li><li>競合・代替手段との違い</li><li>実際の画面での実演</li></ol><ol start="7"><li>利用者が得る価値</li><li>使いやすさと信頼性への配慮</li><li>フィードバックを受けた修正</li><li>収益の仕組み</li><li>実装できた範囲と今後の課題</li><li>出典と役割分担</li></ol></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="5 / 11">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>最終確認</span></div>
+          <div class="page-no">05</div>
+        </div>
+        <div class="content">
+          <h2>発表前に確認すること</h2>
+          <ul class="checks"><li>URL・QRコードを開き、主な機能を実際に動かす。</li><li>必要な理由と既存サービスとの違いを、根拠とともに示す。</li><li>実装した機能と今後の課題を分ける。</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="6 / 11">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>日本語ブリーフィング</span></div>
+          <div class="page-no">06</div>
+        </div>
+        <div class="content">
+          <h2>伝わる日本語</h2>
+          <dl class="examples">
+            <div><dt>悪い例</dt><dd><span class="phrase">本サービスは、</span><span class="phrase">旅行者の情報収集における</span><span class="phrase">課題解決を目的としています。</span></dd></div>
+            <div><dt>良い例</dt><dd><span class="phrase">私たちは、</span><span class="phrase">旅行者が必要な情報を</span><span class="phrase">簡単に探せるサービスを作りました。</span></dd></div>
+          </dl><p class="lead">普段使う言葉で、一文に一つのことを伝える。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="7 / 11">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>日本語ブリーフィング</span></div>
+          <div class="page-no">07</div>
+        </div>
+        <div class="content">
+          <h2>資料から分かることを話す</h2>
+          <p class="lead">数字や文章が何を示し、サービスにどう関わるかを伝える。</p><ul class="checks"><li>「このデータから、〜ということが分かります。」</li><li>「ここで注目していただきたいのは、〜です。」</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="8 / 11">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>日本語ブリーフィング</span></div>
+          <div class="page-no">08</div>
+        </div>
+        <div class="content">
+          <h2>発表をつなぐ表現</h2>
+          <dl class="rows">
+            <div><dt>問題を示す</dt><dd>まず、〜について説明します。</dd></div>
+            <div><dt>既存の方法と比べる</dt><dd>一方、私たちのサービスでは〜。</dd></div>
+            <div><dt>実演を始める</dt><dd>では、実際の画面をご覧ください。</dd></div>
+            <div><dt>要点をまとめる</dt><dd>つまり、〜ということです。</dd></div>
+            <div><dt>発表者が交代する</dt><dd>続いて、〇〇さんが説明します。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="9 / 11">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>日本語ブリーフィング</span></div>
+          <div class="page-no">09</div>
+        </div>
+        <div class="content">
+          <h2>話す速さと間の取り方</h2>
+          <ul class="checks"><li>大事な一文の前後で、ひと呼吸置く。</li><li>原稿から目を上げ、聞き手を見る。</li><li>画面の操作と説明の速さを合わせる。</li><li>冒頭の30秒は、原稿を見ずに話す練習をする。</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="10 / 11">
+      <div class="slide-inner">
+        <div class="topline">
+          <div class="course-mark"><span class="dot"></span><span>チーム作業</span></div>
+          <div class="page-no">10</div>
+        </div>
+        <div class="content">
+          <h2>最終リハーサル</h2>
+          <ul class="checks check-grid"><li>最終発表の資料を仕上げる</li><li>サービスの動作と実演を確認する</li><li>日本語の原稿を直す</li><li>発表者の交代を確認する</li><li>10〜15分で通し練習をする</li><li>想定問答を韓国語で準備する</li></ul><p class="lead"><span class="phrase">本番の画面で実演しながら声に出す。</span><span class="phrase">時間を計り、</span><br><span class="phrase">話しにくい箇所と画面の切り替えを直す。</span></p><p class="resource-links"><a href="https://west-narcissus-121.notion.site/Activity-13-428fa81fdf61813994a0d01393230dd7" target="_blank" rel="noopener noreferrer">Activity 13｜最終ブリーフィング設計 ↗</a><a href="../week14/" target="_blank" rel="noopener noreferrer">14週目の教案 ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="11 / 11">
+      <div class="slide-inner center">
+        <div class="topline">
+          <span></span>
+          <div class="page-no">11</div>
+        </div>
+        <h2 class="closing"><span class="phrase">上手な日本語よりも、</span><span class="phrase">伝わる日本語。</span></h2>
+      </div>
+    </section>
+  </main>
+
+  <div class="controls" aria-label="スライド操作">
+    <button id="prev" type="button" aria-label="前のスライド">←</button>
+    <button id="next" type="button" aria-label="次のスライド">→</button>
+  </div>
+
+  <script>
+    (() => {
+      const deck = document.querySelector(".deck");
+      const slides = [...document.querySelectorAll(".slide")];
+      const deckWidth = 1280;
+      const deckHeight = 720;
+      let index = 0;
+
+      function fitDeck() {
+        const scale = Math.min(window.innerWidth / deckWidth, window.innerHeight / deckHeight);
+        deck.style.setProperty("--deck-scale", String(scale));
+      }
+
+      function show(target) {
+        index = Math.max(0, Math.min(target, slides.length - 1));
+        slides.forEach((slide, slideIndex) => {
+          const isActive = slideIndex === index;
+          slide.classList.toggle("active", isActive);
+          slide.setAttribute("aria-hidden", String(!isActive));
+        });
+        history.replaceState(null, "", `#${index + 1}`);
+      }
+
+      function next() { show(index + 1); }
+      function previous() { show(index - 1); }
+
+      document.getElementById("next").addEventListener("click", next);
+      document.getElementById("prev").addEventListener("click", previous);
+      window.addEventListener("resize", fitDeck, { passive: true });
+      document.addEventListener("fullscreenchange", fitDeck);
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === " " && event.target.closest("button")) return;
+        if (["ArrowRight", "PageDown", " "].includes(event.key)) {
+          event.preventDefault();
+          next();
+        }
+        if (["ArrowLeft", "PageUp"].includes(event.key)) {
+          event.preventDefault();
+          previous();
+        }
+        if (event.key === "Home") {
+          event.preventDefault();
+          show(0);
+        }
+        if (event.key === "End") {
+          event.preventDefault();
+          show(slides.length - 1);
+        }
+        if (event.key.toLowerCase() === "f") {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (event.target.closest("a, button")) return;
+        const deckRect = deck.getBoundingClientRect();
+        const insideDeck = event.clientX >= deckRect.left
+          && event.clientX <= deckRect.right
+          && event.clientY >= deckRect.top
+          && event.clientY <= deckRect.bottom;
+        if (!insideDeck) return;
+        const horizontalPosition = (event.clientX - deckRect.left) / deckRect.width;
+        if (horizontalPosition > 0.72) next();
+        else if (horizontalPosition < 0.28) previous();
+      });
+
+      function openHash() {
+        const page = Number.parseInt(location.hash.slice(1), 10);
+        show(Number.isFinite(page) ? page - 1 : 0);
+      }
+      window.addEventListener("hashchange", openHash);
+      fitDeck();
+      openHash();
+    })();
+  </script>
+</body>
+</html>
